@@ -6,7 +6,7 @@ description:
 nav: true
 ---
 
-Last Updated: October 2026
+Last Updated: November 2026
 
 <style>
   .pdf-container {
