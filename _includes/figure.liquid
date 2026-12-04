@@ -1,6 +1,27 @@
-{% assign img_path = include.path | remove: '.jpg' | remove: '.jpeg' | remove: '.png' | remove: '.tiff' | remove: '.gif' %}
-{% assign parts = include.path | split: '.' %}
-{% assign ext = parts.last %}
+{% assign image_path_parts = include.path | split: '.' %}
+{% assign image_extension = image_path_parts.last %}
+{% assign webp_extensions = 'gif,jpeg,jpg,png,tiff' | split: ',' %}
+{% assign image_srcset = '' %}
+
+{% if site.imagemagick.enabled %}
+  {% unless include.avoid_scaling %}
+    {% if webp_extensions contains image_extension %}
+      {% assign image_base_path = image_path_parts | pop | join: '.' | prepend: '/' | replace_first: '//', '/' %}
+      {% assign image_candidates = '' | split: ',' %}
+      {% for width in site.imagemagick.widths %}
+        {% assign variant_path = image_base_path | append: '-' | append: width | append: '.webp' %}
+        {% assign variant_file = site.static_files | find: 'path', variant_path %}
+        {% if variant_file %}
+          {% assign image_candidate = variant_file.path | relative_url | append: ' ' | append: width | append: 'w' %}
+          {% assign image_candidates = image_candidates | push: image_candidate %}
+        {% endif %}
+      {% endfor %}
+      {% assign image_srcset = image_candidates | join: ', ' %}
+    {% else %}
+      {% assign image_srcset = include.path | relative_url %}
+    {% endif %}
+  {% endunless %}
+{% endif %}
 
 <figure
   {% if include.slot %}
@@ -13,23 +34,19 @@
       See https://www.debugbear.com/blog/responsive-images#w-descriptors-and-the-sizes-attribute and
       https://developer.mozilla.org/en-US/docs/Learn/HTML/Multimedia_and_embedding/Responsive_images for info on defining 'sizes' for responsive images
     -->
-    {% if site.imagemagick.enabled %}
-      {% unless include.avoid_scaling %}
-        <source
-          class="responsive-img-srcset"
-          {% if ext == 'gif' or ext == 'jpeg' or ext == 'jpg' or ext == 'png' or ext == 'tiff' %}
-            srcset="{% for i in site.imagemagick.widths %}{{ img_path | relative_url }}-{{ i }}.webp {{ i }}w,{% endfor %}"
-            type="image/webp"
-          {% else %}
-            srcset="{{ include.path | relative_url }}"
-          {% endif %}
-          {% if include.sizes %}
-            sizes="{{ include.sizes }}"
-          {% else %}
-            sizes="95vw"
-          {% endif %}
-        >
-      {% endunless %}
+    {% if image_srcset != empty %}
+      <source
+        class="responsive-img-srcset"
+        srcset="{{ image_srcset }}"
+        {% if webp_extensions contains image_extension %}
+          type="image/webp"
+        {% endif %}
+        {% if include.sizes %}
+          sizes="{{ include.sizes }}"
+        {% else %}
+          sizes="95vw"
+        {% endif %}
+      >
     {% endif %}
     <img
       src="{% if include.url %}{{ include.url }}{% elsif include.cache_bust %}{{ include.path | relative_url | bust_file_cache }}{% else %}{{ include.path | relative_url }}{% endif %}"
