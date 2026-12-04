@@ -1,0 +1,3486 @@
+<!doctype html>
+<html lang="en" data-visualize-standalone>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' 'unsafe-eval' 'wasm-unsafe-eval' blob: data: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://esm.sh https://fonts.bunny.net https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com; style-src 'unsafe-inline' blob: data: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://esm.sh https://fonts.bunny.net https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com; img-src blob: data: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://esm.sh https://fonts.bunny.net https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com; font-src blob: data: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://esm.sh https://fonts.bunny.net https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com; media-src blob: data: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://esm.sh https://fonts.bunny.net https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com; worker-src blob:; connect-src blob: data:; frame-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Prompt Workshop</title>
+<style>:root{color-scheme:light dark;background:light-dark(rgb(255 255 255), rgb(24 24 24))}html,body{margin:0}body{box-sizing:border-box;padding:1rem;background:inherit}iframe{display:block;width:100%;height:calc(100vh - 2rem);margin:0 auto;border:0}</style>
+</head>
+<body>
+<iframe id="codex-visualization" sandbox="allow-scripts" referrerpolicy="no-referrer" title="Prompt Workshop" data-srcdoc="&lt;!doctype html&gt;
+&lt;html lang=&quot;en&quot; data-visualize-standalone&gt;
+&lt;head&gt;
+&lt;meta charset=&quot;utf-8&quot;&gt;
+&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;
+&lt;meta name=&quot;referrer&quot; content=&quot;no-referrer&quot;&gt;
+&lt;meta http-equiv=&quot;Content-Security-Policy&quot; content=&quot;default-src &#x27;none&#x27;; script-src &#x27;unsafe-inline&#x27; &#x27;unsafe-eval&#x27; &#x27;wasm-unsafe-eval&#x27; blob: data: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://esm.sh https://fonts.bunny.net https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com; style-src &#x27;unsafe-inline&#x27; blob: data: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://esm.sh https://fonts.bunny.net https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com; img-src blob: data: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://esm.sh https://fonts.bunny.net https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com; font-src blob: data: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://esm.sh https://fonts.bunny.net https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com; media-src blob: data: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://esm.sh https://fonts.bunny.net https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com; worker-src blob:; connect-src blob: data:; frame-src &#x27;none&#x27;; object-src &#x27;none&#x27;; base-uri &#x27;none&#x27;; form-action &#x27;none&#x27;&quot;&gt;
+&lt;title&gt;Prompt Workshop&lt;/title&gt;
+&lt;style&gt;:root {
+  color-scheme: light dark;
+  background-color: var(
+    --background,
+    var(--color-background-primary, light-dark(rgb(255 255 255), rgb(24 24 24)))
+  ) !important;
+
+  /* Agent-facing contract; keep in sync with SKILL.md. */
+  --background: var(
+    --color-background-primary,
+    light-dark(rgb(255 255 255), rgb(24 24 24))
+  );
+  --foreground: var(
+    --color-text-primary,
+    light-dark(rgb(26 28 31), rgb(255 255 255))
+  );
+  --card: color-mix(in oklab, var(--foreground) 5%, var(--background));
+  --card-foreground: var(
+    --color-text-primary,
+    light-dark(rgb(26 28 31), rgb(255 255 255))
+  );
+  --popover: var(
+    --color-background-secondary,
+    light-dark(rgb(255 255 255), rgb(45 45 45))
+  );
+  --popover-foreground: var(
+    --color-text-primary,
+    light-dark(rgb(26 28 31), rgb(255 255 255))
+  );
+  --primary: var(
+    --color-text-info,
+    light-dark(rgb(51 156 255), rgb(131 195 255))
+  );
+  --primary-foreground: var(
+    --color-text-inverse,
+    light-dark(rgb(255 255 255), rgb(13 13 13))
+  );
+  --secondary: var(
+    --color-background-secondary,
+    light-dark(rgb(255 255 255 / 96%), rgb(54 54 54 / 96%))
+  );
+  --secondary-foreground: var(
+    --color-text-primary,
+    light-dark(rgb(26 28 31), rgb(255 255 255))
+  );
+  --muted: color-mix(in srgb, var(--foreground) 10%, transparent);
+  --muted-foreground: var(
+    --color-text-secondary,
+    light-dark(rgb(26 28 31 / 49.4%), rgb(255 255 255 / 49.8%))
+  );
+  --accent: var(
+    --color-background-info,
+    light-dark(rgb(229 242 255), rgb(13 39 63))
+  );
+  --accent-foreground: var(
+    --color-text-info,
+    light-dark(rgb(51 156 255), rgb(131 195 255))
+  );
+  --destructive: var(
+    --color-text-warning,
+    light-dark(rgb(226 85 7), rgb(255 133 73))
+  );
+  --border: var(
+    --color-border-secondary,
+    light-dark(rgb(26 28 31 / 8%), rgb(255 255 255 / 8.2%))
+  );
+  --input: var(
+    --color-border-primary,
+    light-dark(
+      rgb(26 28 31 / 11.8%),
+      color-mix(in oklab, rgb(0 0 0) 10%, transparent)
+    )
+  );
+  --ring: var(
+    --color-ring-primary,
+    light-dark(rgb(51 156 255), rgb(131 195 255 / 76%))
+  );
+  --font-size-base: var(--font-text-md-size, 16px);
+  --blue: light-dark(rgb(51 156 255), rgb(51 156 255));
+  --orange: light-dark(rgb(226 85 7), rgb(251 106 34));
+  --green: light-dark(rgb(0 162 64), rgb(64 201 119));
+  --red: light-dark(rgb(224 46 42), rgb(255 103 100));
+  --purple: light-dark(rgb(146 79 247), rgb(173 123 249));
+  --yellow: light-dark(rgb(255 195 0), rgb(255 210 64));
+  --viz-series-1: var(--primary);
+  --viz-series-2: light-dark(rgb(243 136 59), rgb(245 154 86));
+  --viz-series-3: light-dark(rgb(93 201 119), rgb(116 213 139));
+  --viz-series-4: light-dark(rgb(235 119 177), rgb(240 143 192));
+  --viz-series-5: light-dark(rgb(155 121 236), rgb(170 145 239));
+  --viz-series-6: light-dark(rgb(58 185 177), rgb(90 203 194));
+
+  /* Internal implementation variables; not part of the agent contract. */
+  --font-sans:
+    -apple-system-body, ui-sans-serif, -apple-system, system-ui, &quot;Segoe UI&quot;,
+    Helvetica, &quot;Apple Color Emoji&quot;, Arial, sans-serif, &quot;Segoe UI Emoji&quot;,
+    &quot;Segoe UI Symbol&quot;;
+  --font-mono:
+    ui-monospace, SFMono-Regular, &quot;SF Mono&quot;, Menlo, Consolas, &quot;Liberation Mono&quot;,
+    monospace;
+  --font-size-normal: max(11px, var(--font-size-base));
+  --font-size-tooltip: calc(var(--font-size-base) - 1px);
+  --font-size-small: max(11px, calc(var(--font-size-base) - 2px));
+  --font-size-h1: calc(var(--font-size-normal) * 1.7142857143);
+  --font-size-h2: calc(var(--font-size-normal) * 1.4285714286);
+  --font-size-h3: calc(var(--font-size-normal) * 1.2857142857);
+  --font-weight-normal: 400;
+  --font-weight-medium: 500;
+  --icon-size: 16px;
+  --line-height-normal: calc(var(--font-size-normal) * 1.5);
+  --line-height-tooltip: calc(var(--font-size-tooltip) * 1.4285714286);
+  --line-height-small: calc(var(--font-size-small) + 4px);
+  --corner-shape: round;
+  --radius: var(--border-radius-lg, 8px);
+  --radius-sm: calc(var(--radius) * 0.5);
+  --radius-md: calc(var(--radius) * 0.75);
+  --radius-lg: var(--radius);
+  --radius-2xl: calc(var(--radius) * 2);
+  --radius-full: 9999px;
+  --shadow-sm: 0 1px 2px -1px rgb(0 0 0 / 8%);
+  --checkmark-image: url(&quot;data:image/svg+xml,%3Csvg xmlns=&#x27;http://www.w3.org/2000/svg&#x27; viewBox=&#x27;0 0 17 17&#x27;%3E%3Cpath d=&#x27;M12.8961 3.64101C13.1297 3.41418 13.4984 3.37523 13.7779 3.56581C14.0571 3.75635 14.1554 4.11331 14.0299 4.41347L13.9615 4.53847L7.71151 13.7045C7.59411 13.8767 7.4063 13.9877 7.19881 14.0072C6.99136 14.0267 6.78564 13.9533 6.63826 13.806L2.88826 10.056L2.79842 9.9457C2.6192 9.67407 2.64927 9.30496 2.88826 9.06581C3.12738 8.82669 3.49647 8.79676 3.76815 8.97597L3.8785 9.06581L7.03084 12.2182L12.8053 3.74941L12.8961 3.64101Z&#x27;/%3E%3C/svg%3E&quot;);
+
+  /* Legacy aliases; not part of the current agent contract. */
+  --viz-bg: transparent;
+  --viz-panel: var(--card);
+  --viz-border: var(--border);
+  --viz-text: var(--foreground);
+  --viz-muted: var(--muted-foreground);
+  --viz-accent: var(--primary);
+  --viz-accent-text: var(--primary-foreground);
+  --viz-accent-bg: var(--accent);
+  --viz-font-size: var(--font-size-base);
+  --viz-warning: var(--destructive);
+}
+
+:root[data-theme=&quot;light&quot;] {
+  color-scheme: light;
+}
+
+:root[data-theme=&quot;dark&quot;] {
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html &gt; body {
+  /* Preserve MCP aliases for older inline renderers without creating :root cycles. */
+  --color-background-primary: var(
+    --background,
+    light-dark(rgb(255 255 255), rgb(24 24 24))
+  );
+  --color-text-primary: var(
+    --foreground,
+    light-dark(rgb(26 28 31), rgb(255 255 255))
+  );
+  --color-border-secondary: var(
+    --border,
+    light-dark(rgb(26 28 31 / 8%), rgb(255 255 255 / 8.2%))
+  );
+
+  margin: 0;
+  padding: var(--visualize-paint-gutter, 0px);
+  color: var(--foreground);
+  background: transparent !important;
+  font-family: var(--font-sans) !important;
+  -webkit-font-smoothing: antialiased;
+  font-size: var(--font-size-base);
+  line-height: calc(var(--font-size-base) * 1.625);
+  font-weight: var(--font-weight-normal);
+}
+
+.cursor-interaction {
+  cursor: var(--cursor-interaction, pointer);
+}
+
+a {
+  color: color-mix(in srgb, var(--viz-accent) 80%, var(--viz-text) 20%);
+  cursor: var(--cursor-interaction, pointer);
+  text-decoration: none;
+  text-underline-offset: 2px;
+  font-weight: inherit;
+}
+
+a:is(:hover, :focus-visible) {
+  text-decoration-line: underline;
+  text-decoration-style: dashed;
+  text-decoration-thickness: 0.5px;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+p {
+  margin-block: 0;
+}
+p,
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+li,
+.table {
+  font-family: var(--font-sans);
+}
+
+h1 {
+  font-size: calc(var(--font-size-base) * 1.5);
+  line-height: 1.3333333333;
+}
+
+h2 {
+  font-size: calc(var(--font-size-base) * 1.25);
+  line-height: 1.4;
+}
+h3 {
+  font-size: calc(var(--font-size-base) * 1.125);
+  line-height: 1.5555555556;
+}
+h4 {
+  font-size: var(--font-size-base);
+  line-height: 1.5;
+}
+h5,
+h6 {
+  font-size: var(--font-size-base);
+  line-height: calc(var(--font-size-base) * 1.625);
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+b,
+strong,
+th {
+  font-weight: 600;
+}
+
+code:not(pre code) {
+  display: inline;
+  padding: 1px 6px;
+  border-radius: var(--radius-sm);
+  corner-shape: var(--corner-shape);
+  background: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 0.92em;
+  overflow-wrap: anywhere;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  word-break: break-word;
+}
+pre,
+pre code {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  line-height: 20px;
+}
+
+.table-responsive {
+  width: 100%;
+  overflow-x: auto;
+  scrollbar-width: thin;
+}
+
+.table {
+  width: 100%;
+  color: var(--foreground);
+  font: inherit;
+  text-align: start;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: calc(var(--font-size-base) * 0.875);
+  line-height: calc(var(--font-size-base) * 1.625);
+  font-family: var(--font-sans);
+}
+
+.table :is(th, td) {
+  padding-block: 10px;
+  padding-inline: 0 24px;
+  overflow-wrap: anywhere;
+  border-bottom: 1px solid var(--border);
+  text-align: start;
+  vertical-align: top;
+  border-bottom-color: color-mix(in srgb, var(--foreground) 5%, transparent);
+}
+.table :is(th, td):not(:last-child) {
+  padding-inline-end: calc(var(--font-size-base) * 1.5);
+}
+
+.table-responsive &gt; .table :is(th, td) {
+  overflow-wrap: break-word;
+}
+
+.table :is(th, td):last-child {
+  padding-inline-end: 0;
+}
+
+.table :is(caption, thead th) {
+  font-weight: 600;
+}
+
+.table thead :is(th, td) {
+  border-bottom-color: var(--border-strong, var(--input));
+  padding-block: calc(var(--font-size-base) / 2);
+  line-height: var(--font-size-base);
+}
+
+.table tbody tr:last-child :is(th, td) {
+  border-bottom: 0;
+}
+.table tbody :is(th, td) {
+  padding-block: calc(var(--font-size-base) * 0.625);
+}
+
+.table.table-sm :is(th, td) {
+  padding-block: 8px;
+}
+
+.table.table-sm :is(th, td):not(:last-child) {
+  padding-inline-end: 16px;
+}
+
+.table :is(.text-end, [align=&quot;right&quot;]) {
+  text-align: end;
+  font-variant-numeric: tabular-nums;
+}
+
+.table :is(.text-center, [align=&quot;center&quot;]) {
+  text-align: center;
+}
+
+.table .text-nowrap {
+  white-space: nowrap;
+}
+
+#widget {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 100%;
+  padding: 0;
+  background: transparent !important;
+}
+
+.card {
+  min-width: 0;
+  padding: 12px;
+  overflow: hidden;
+  overflow-wrap: break-word;
+  border-radius: var(--radius-2xl);
+  corner-shape: var(--corner-shape);
+  color: var(--card-foreground);
+  background: var(--card);
+}
+
+.widget {
+  min-width: 0;
+  overflow: hidden;
+  border: 0;
+  border-radius: var(--radius-lg);
+  corner-shape: var(--corner-shape);
+  box-shadow: 0 0 0 0.5px var(--border-strong, var(--border));
+  color: var(--foreground);
+  background: var(--background);
+}
+
+#widget &gt; :not(.card, .widget, .progress) {
+  width: 100% !important;
+  max-width: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+.tooltip {
+  position: fixed;
+  z-index: 50;
+  top: 0;
+  left: 0;
+  width: max-content;
+  max-width: min(
+    20rem,
+    var(--tooltip-available-width, calc(100vw - 10px)),
+    calc(100vw - 10px)
+  );
+  max-height: min(
+    var(--tooltip-available-height, calc(100vh - 10px)),
+    calc(100vh - 10px)
+  );
+  border: 1px solid var(--border);
+  corner-shape: var(--corner-shape);
+  overflow-wrap: break-word;
+  white-space: normal;
+  pointer-events: none;
+  user-select: none;
+  font-family: var(--font-sans);
+  padding: 5px 12px;
+  border-color: color-mix(
+    in oklab,
+    light-dark(var(--primary-foreground), var(--foreground)) 5%,
+    transparent
+  );
+  border-radius: var(--radius-2xl);
+  color: light-dark(var(--primary-foreground), var(--foreground));
+  background: light-dark(var(--foreground), var(--popover));
+  box-shadow: 0 8px 18px rgb(15 23 42 / 20%);
+  letter-spacing: -0.15px;
+  font-size: calc(var(--font-size-base) * 14 / 16);
+  font-size: round(nearest, calc(var(--font-size-base) * 14 / 16), 1px);
+  font-weight: 600;
+  line-height: 18px;
+  text-align: center;
+}
+
+.viz-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(max(180px, 24%), 1fr));
+  gap: 10px;
+}
+
+.viz-stat {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.viz-stat-value {
+  font-size: var(--font-size-h2);
+  font-weight: var(--font-weight-medium);
+  line-height: 1.25;
+}
+
+.viz-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+hr {
+  width: 100%;
+  height: 1px;
+  margin-block: 6px;
+  border: 0;
+  background: var(--border);
+}
+
+.nav {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 4px;
+}
+
+.progress {
+  display: flex;
+  height: 8px;
+  margin-block: calc((var(--line-height-normal, 1.5em) - 8px) / 2);
+  overflow: hidden;
+  border: 0;
+  border-radius: var(--radius-full);
+  background: var(--muted);
+}
+
+.progress-bar:only-child {
+  border-radius: var(--radius-full);
+}
+
+.progress-bar {
+  height: 100%;
+  flex-shrink: 0;
+  border: 0;
+  background: var(--viz-series-1);
+}
+
+.viz-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 8px;
+  border-radius: var(--radius-sm);
+  color: color-mix(in srgb, var(--foreground) 40%, var(--muted-foreground));
+  background: color-mix(in srgb, var(--foreground) 5%, transparent);
+  font-family: var(--font-sans);
+  font-size: calc(var(--font-size-base) * 14 / 16);
+  font-size: round(nearest, calc(var(--font-size-base) * 14 / 16), 1px);
+  font-weight: var(--font-weight-normal);
+  line-height: 1;
+}
+
+small,
+.text-small {
+  font-size: var(--font-size-small);
+  line-height: var(--line-height-small);
+}
+
+.text-muted {
+  color: var(--muted-foreground);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.viz-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.viz-controls &gt; .form-label {
+  display: grid;
+  min-width: min(100%, 260px);
+  flex: 1 1 280px;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: baseline;
+  gap: 2px 12px;
+  margin-bottom: 0;
+}
+
+.viz-controls &gt; .form-label &gt; :is(.form-control, .form-range, .form-select) {
+  grid-column: 1 / -1;
+}
+
+.btn,
+.nav-link,
+.form-check-input,
+.form-control,
+.form-range,
+.form-select {
+  font: inherit;
+}
+
+/* Match inline alignment without overriding a containing flex or grid layout. */
+.btn,
+.nav-link,
+.form-control,
+.form-select,
+.form-range,
+.form-check {
+  vertical-align: middle;
+}
+
+.btn,
+.nav-link {
+  appearance: button;
+  display: inline-flex;
+  inline-size: fit-content;
+  max-inline-size: 100%;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  margin: 0;
+  padding: 0 8px;
+  -webkit-app-region: no-drag;
+  border: 1px solid var(--input);
+  corner-shape: var(--corner-shape);
+  cursor: var(--cursor-interaction, pointer);
+  text-align: center;
+  text-decoration: none;
+  white-space: nowrap;
+  user-select: none;
+  -webkit-font-smoothing: inherit;
+  font-family: var(--font-sans);
+  height: fit-content;
+  min-height: calc(12px + 2 * var(--control-spacing, 12px));
+  padding-inline: var(--control-spacing, 12px);
+  border-color: transparent;
+  border-radius: var(--radius-full);
+  color: var(--foreground);
+  background: color-mix(in srgb, var(--foreground) 5%, transparent);
+  font-size: calc(var(--font-size-base) * 14 / 16);
+  font-size: round(nearest, calc(var(--font-size-base) * 14 / 16), 1px);
+  font-weight: var(--font-weight-normal);
+  line-height: 18px;
+}
+
+.btn {
+  border-color: var(--border);
+  color: var(--secondary-foreground);
+  background: var(--secondary);
+}
+
+.btn:is(.btn-block, .viz-tile) {
+  inline-size: 100%;
+}
+
+.btn.viz-tile {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  white-space: normal;
+}
+
+a.btn {
+  cursor: var(--cursor-interaction, pointer);
+  text-decoration: none;
+}
+
+.btn:not(:disabled):hover {
+  background: light-dark(
+    color-mix(in srgb, var(--foreground) 5.5%, transparent),
+    color-mix(in srgb, var(--foreground) 8%, transparent)
+  );
+}
+
+.nav-link:not(:disabled):not([aria-disabled=&quot;true&quot;]):hover {
+  background: color-mix(in srgb, var(--foreground) 10%, transparent);
+}
+
+.btn-primary {
+  border-color: var(--border);
+  color: var(--primary-foreground);
+  background: var(--foreground);
+  background-clip: border-box;
+}
+
+.btn-primary .text-muted {
+  color: color-mix(in srgb, var(--primary-foreground) 50%, transparent);
+}
+
+.btn-primary:not(:disabled):hover {
+  background: color-mix(in srgb, var(--foreground) 80%, transparent);
+  background-clip: border-box;
+}
+
+.btn-ghost {
+  border-color: transparent;
+  color: var(--muted-foreground);
+  background: transparent;
+}
+
+.btn-ghost:not(:disabled):hover {
+  color: var(--muted-foreground);
+  background: light-dark(
+    color-mix(in srgb, var(--foreground) 5.5%, transparent),
+    color-mix(in srgb, var(--foreground) 8%, transparent)
+  );
+}
+
+.nav-pills .nav-link {
+  min-width: 0;
+  border-color: transparent;
+  color: var(--muted-foreground);
+  background: transparent;
+}
+
+.nav-justified .nav-link {
+  flex: 1 1 0;
+  overflow-wrap: anywhere;
+  white-space: normal;
+}
+
+.nav-pills .nav-link.active {
+  color: var(--foreground);
+  background: var(--muted);
+}
+
+/* Shared preview chrome; product styles stay inside each variant. */
+.viz-dotted-background {
+  background-image: radial-gradient(
+    circle,
+    color-mix(in srgb, var(--foreground) 14%, transparent) 0.8px,
+    transparent 0.8px
+  );
+  background-position: center;
+  background-size: 16px 16px;
+}
+
+.viz-carousel {
+  position: relative;
+  min-width: 0;
+}
+
+.viz-carousel:has(&gt; .viz-carousel-controls) {
+  min-height: calc(60px + var(--viz-carousel-picker-height, 0px));
+  padding-bottom: 60px;
+}
+
+.viz-carousel &gt; [data-variant][hidden] {
+  display: none !important;
+}
+
+.viz-carousel &gt; [data-variant] {
+  isolation: isolate;
+}
+
+.viz-carousel-controls {
+  --viz-carousel-hover: light-dark(
+    color-mix(in srgb, var(--foreground) 5.4%, transparent),
+    color-mix(in srgb, var(--foreground) 7.8%, transparent)
+  );
+  position: absolute;
+  z-index: 2;
+  bottom: 8px;
+  left: 50%;
+  display: flex;
+  width: max-content;
+  /* Leave room for the host&#x27;s design-controls launcher at the trailing edge. */
+  max-width: calc(100% - 96px);
+  align-items: center;
+  gap: 0;
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  color: var(--foreground);
+  background: var(--background);
+  font-family: var(--font-sans);
+  /* Match the settings dropdown chrome independently of the content font size. */
+  font-size: 13px;
+  font-weight: var(--font-weight-normal);
+  line-height: 18px;
+  transform: translateX(-50%);
+  user-select: none;
+}
+
+/* Keep authored mockup button styles out of the shared carousel chrome. */
+.viz-carousel-controls button,
+.viz-carousel-picker &gt; summary {
+  display: flex !important;
+  height: auto !important;
+  min-height: 30px;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 4px;
+  padding: 0 6px !important;
+  -webkit-app-region: no-drag;
+  border: 0 !important;
+  border-radius: 14px !important;
+  color: inherit !important;
+  background: transparent !important;
+  font: inherit !important;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.viz-carousel-controls &gt; button,
+.viz-carousel-picker &gt; summary {
+  position: relative;
+  isolation: isolate;
+}
+
+.viz-carousel-controls &gt; button {
+  --icon-size: 16px;
+  width: 30px !important;
+  padding: 0 !important;
+}
+
+.viz-carousel-picker &gt; summary {
+  padding-inline: 12px !important;
+}
+
+.viz-carousel-controls .viz-carousel-caret {
+  width: 14px;
+  height: 14px;
+  flex: none;
+  margin: 0;
+  color: inherit;
+  transform: rotate(180deg);
+}
+
+.viz-carousel-controls &gt; button &gt; svg,
+.viz-carousel-controls .viz-carousel-caret,
+.viz-carousel-count {
+  opacity: 0.5;
+}
+
+.viz-carousel-controls &gt; button::before,
+.viz-carousel-picker &gt; summary::before {
+  position: absolute;
+  z-index: -1;
+  inset: 3px;
+  border-radius: 12px;
+  content: &quot;&quot;;
+  pointer-events: none;
+}
+
+.viz-carousel-controls &gt; button:hover::before,
+.viz-carousel-picker &gt; summary:hover::before {
+  background: var(--viz-carousel-hover);
+}
+
+.viz-carousel-controls &gt; button,
+.viz-carousel-controls [data-lucide],
+.viz-carousel-controls .lucide {
+  flex-shrink: 0;
+}
+
+.viz-carousel-picker {
+  min-width: 0;
+}
+
+.viz-carousel-picker &gt; summary {
+  min-width: 0;
+  list-style: none;
+}
+
+.viz-carousel-picker &gt; summary::-webkit-details-marker {
+  display: none;
+}
+
+.viz-carousel-count {
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
+.viz-carousel-name {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.viz-carousel-options {
+  position: absolute;
+  right: 0;
+  bottom: calc(100% + 4px);
+  left: 0;
+  display: flex;
+  max-height: 240px;
+  flex-direction: column;
+  gap: 2px;
+  overflow: auto;
+  padding: 4px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--background);
+  box-shadow: 0 4px 12px light-dark(rgb(0 0 0 / 6%), rgb(0 0 0 / 25%));
+}
+
+.viz-carousel-options &gt; button {
+  border-radius: max(0px, calc(var(--radius-lg) - 5px)) !important;
+  width: 100% !important;
+  min-height: 28px;
+  justify-content: flex-start !important;
+  padding: 4px 8px !important;
+  font-size: var(--font-size-small) !important;
+  text-align: start;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.viz-carousel-options &gt; [aria-current=&quot;true&quot;],
+.viz-carousel-options &gt; button:hover {
+  background: var(--viz-carousel-hover) !important;
+}
+
+.btn:disabled,
+.nav-link:disabled,
+.nav-link[aria-disabled=&quot;true&quot;] {
+  cursor: not-allowed;
+  opacity: 0.4;
+}
+
+[data-lucide] {
+  stroke-width: 1.6;
+}
+
+.form-label {
+  display: block;
+  margin-bottom: 6px;
+  color: var(--foreground);
+}
+
+.form-control {
+  display: block;
+  width: 100%;
+  padding: 0 8px;
+  outline: none;
+  border: 1px solid var(--input);
+  corner-shape: var(--corner-shape);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+  height: calc(12px + 2 * var(--control-spacing, 12px));
+  min-height: calc(12px + 2 * var(--control-spacing, 12px));
+  padding-inline: calc(4px + var(--control-spacing, 12px) / 2);
+  border-color: var(--input);
+  border-radius: var(--radius-md);
+  background: color-mix(in srgb, var(--popover) 96%, transparent);
+  font-size: calc(var(--font-size-base) * 14 / 16);
+  font-size: round(nearest, calc(var(--font-size-base) * 14 / 16), 1px);
+  font-weight: var(--font-weight-normal);
+  line-height: 1.4285714286;
+}
+.form-control:is(
+  [type=&quot;file&quot;],
+  [type=&quot;date&quot;],
+  [type=&quot;datetime-local&quot;],
+  [type=&quot;month&quot;],
+  [type=&quot;week&quot;],
+  [type=&quot;color&quot;]
+) {
+  height: calc(12px + 2 * var(--control-spacing, 12px));
+  min-height: calc(12px + 2 * var(--control-spacing, 12px));
+  line-height: 18px;
+}
+.form-control:is(
+  [type=&quot;date&quot;],
+  [type=&quot;datetime-local&quot;],
+  [type=&quot;month&quot;],
+  [type=&quot;week&quot;]
+) {
+  padding-inline: var(--control-spacing, 12px);
+}
+
+.form-control::placeholder {
+  color: var(--muted-foreground);
+}
+
+.form-control[type=&quot;file&quot;] {
+  overflow: hidden;
+  cursor: var(--cursor-interaction, pointer);
+  padding: 0;
+}
+
+.form-control[type=&quot;file&quot;]::file-selector-button {
+  padding: 0 8px;
+  border: 0;
+  border-right: 1px solid var(--input);
+  color: var(--secondary-foreground);
+  background: var(--secondary);
+  cursor: inherit;
+  font: inherit;
+  min-height: calc(10px + 2 * var(--control-spacing, 12px));
+  padding-inline: var(--control-spacing, 12px);
+  margin-inline-end: var(--control-spacing, 12px);
+}
+
+.form-control[type=&quot;file&quot;]:not(:disabled):hover::file-selector-button {
+  background: color-mix(in srgb, var(--foreground) 6%, var(--secondary));
+}
+
+.form-control-color[type=&quot;color&quot;] {
+  width: 40px;
+  height: calc(12px + 2 * var(--control-spacing, 12px));
+  padding: 3px;
+  cursor: var(--cursor-interaction, pointer);
+}
+
+.form-control-color[type=&quot;color&quot;]::-webkit-color-swatch-wrapper {
+  padding: 0;
+}
+
+.form-control-color[type=&quot;color&quot;]::-webkit-color-swatch {
+  border: 0;
+  border-radius: calc(var(--radius-lg) - 4px);
+  corner-shape: var(--corner-shape);
+}
+
+textarea.form-control {
+  height: auto;
+  resize: vertical;
+  min-height: 96px;
+  padding: 8px 10px;
+}
+
+.form-control:focus-visible {
+  border-color: var(--ring);
+  box-shadow: none;
+}
+.form-control:disabled {
+  color: var(--muted-foreground);
+  background: color-mix(in srgb, var(--foreground) 5%, transparent);
+  opacity: 1;
+}
+.form-control[aria-invalid=&quot;true&quot;] {
+  border-color: var(--red);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--red) 20%, transparent);
+}
+
+.form-control:disabled,
+.form-select:disabled {
+  cursor: not-allowed;
+}
+
+.form-select {
+  appearance: none;
+  display: block;
+  width: 100%;
+  height: fit-content;
+  min-height: calc(12px + 2 * var(--control-spacing, 12px));
+  margin: 0;
+  /* The secondary icon role is 14px at compact density and 16px at web density. */
+  --icon-size: calc(10px + var(--control-spacing, 12px) / 2);
+  /* Settings dropdowns retain a 12px inset and a 4px text-to-chevron gap. */
+  padding: 0 calc(16px + var(--icon-size)) 0 12px;
+  outline: none;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-full);
+  corner-shape: var(--corner-shape);
+  color: var(--foreground);
+  background-color: var(--secondary);
+  background-image:
+    linear-gradient(
+      45deg,
+      transparent calc(50% - 0.6px),
+      var(--muted-foreground) calc(50% - 0.6px) calc(50% + 0.6px),
+      transparent calc(50% + 0.6px)
+    ),
+    linear-gradient(
+      135deg,
+      transparent calc(50% - 0.6px),
+      var(--muted-foreground) calc(50% - 0.6px) calc(50% + 0.6px),
+      transparent calc(50% + 0.6px)
+    );
+  background-position:
+    calc(100% - 12px - var(--icon-size) / 2) 50%,
+    calc(100% - 12px - var(--icon-size) * 0.18) 50%;
+  background-repeat: no-repeat;
+  background-size: calc(var(--icon-size) * 0.32) calc(var(--icon-size) * 0.32);
+  cursor: var(--cursor-interaction, default);
+  font-size: calc(var(--font-size-base) * 14 / 16);
+  font-size: round(nearest, calc(var(--font-size-base) * 14 / 16), 1px);
+  font-weight: var(--font-weight-normal);
+  line-height: 18px;
+}
+
+.form-select:not(:disabled):hover {
+  background-color: light-dark(
+    color-mix(in srgb, var(--foreground) 5.5%, transparent),
+    color-mix(in srgb, var(--foreground) 8%, transparent)
+  );
+}
+
+.form-select:focus-visible {
+  box-shadow: 0 0 0 2px var(--ring);
+}
+.form-select:disabled {
+  opacity: 0.4;
+}
+
+.form-check {
+  display: flex;
+  min-height: calc(12px + 2 * var(--control-spacing, 12px));
+  align-items: center;
+  gap: 6px;
+}
+
+.form-check-input {
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  flex: 0 0 auto;
+  margin: 0;
+  border: 1px solid var(--input);
+  color: var(--primary-foreground);
+  background-color: transparent;
+  cursor: var(--cursor-interaction, default);
+  transition:
+    background-color 150ms,
+    border-color 150ms,
+    box-shadow 150ms;
+}
+
+.form-check:not(.form-switch) .form-check-input[type=&quot;checkbox&quot;] {
+  corner-shape: round;
+  box-shadow: var(--shadow-sm);
+  position: relative;
+  width: calc(10px + var(--control-spacing, 12px) / 2);
+  height: calc(10px + var(--control-spacing, 12px) / 2);
+  border-color: var(--border-strong, var(--input));
+  border-radius: calc(var(--radius-sm) / 2);
+  background-color: transparent;
+  color: var(--foreground);
+}
+
+.form-check:not(.form-switch)
+  .form-check-input:not(:disabled):not(:checked):hover {
+  background-color: var(--card);
+}
+
+.form-check:not(.form-switch)
+  .form-check-input[type=&quot;checkbox&quot;]:is(:checked, :indeterminate) {
+  border-color: var(--border-strong, var(--input));
+  background-color: color-mix(in srgb, var(--popover) 96%, transparent);
+}
+
+.form-check:not(.form-switch)
+  .form-check-input[type=&quot;checkbox&quot;]:checked::before {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: var(--primary-foreground);
+  content: &quot;&quot;;
+  mask: var(--checkmark-image) center / 12px 12px no-repeat;
+  background-color: var(--foreground);
+}
+.form-check:not(.form-switch)
+  .form-check-input[type=&quot;checkbox&quot;]:indeterminate::before {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 65%;
+  height: 6.65%;
+  margin: auto;
+  border-radius: var(--radius-full);
+  background: var(--foreground);
+  mask: none;
+  content: &quot;&quot;;
+}
+
+.form-check-input[type=&quot;radio&quot;] {
+  border-radius: var(--radius-full);
+  width: 16px;
+  height: 16px;
+  border: 0;
+  box-shadow: inset 0 0 0 1px var(--input);
+}
+
+.form-check-input[type=&quot;radio&quot;]:checked {
+  border: 0;
+  background: radial-gradient(
+    circle,
+    var(--primary-foreground) 0 3px,
+    var(--foreground) 3px
+  );
+  box-shadow: none;
+}
+
+.form-check:not(.form-switch) .form-check-input:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+}
+.form-check:not(.form-switch) .form-check-input[type=&quot;checkbox&quot;]:focus-visible {
+  border-color: var(--ring);
+  outline: none;
+  box-shadow: 0 0 0 2px var(--ring);
+}
+
+.form-check:not(.form-switch) .form-check-input:disabled {
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+.form-check:not(.form-switch) .form-check-input:disabled + .form-check-label {
+  cursor: not-allowed;
+}
+.form-check:not(.form-switch) .form-check-input[type=&quot;radio&quot;]:disabled,
+.form-check:not(.form-switch)
+  .form-check-input[type=&quot;radio&quot;]:disabled
+  + .form-check-label {
+  opacity: 0.5;
+}
+
+.form-switch .form-check-input:disabled,
+.form-switch .form-check-input:disabled + .form-check-label {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.form-check-label {
+  color: var(--foreground);
+  cursor: var(--cursor-interaction, default);
+}
+
+.form-switch .form-check-input {
+  position: relative;
+  width: 32px;
+  height: 20px;
+  border: 0;
+  border-radius: var(--radius-full);
+  background: var(--muted);
+  box-shadow: none;
+  transition: background-color 200ms cubic-bezier(0, 0, 0.2, 1);
+}
+
+.form-switch .form-check-input::before {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 16px;
+  height: 16px;
+  box-sizing: border-box;
+  border: 1px solid light-dark(var(--primary-foreground), var(--foreground));
+  border-radius: var(--radius-full);
+  box-shadow: var(--shadow-sm);
+  content: &quot;&quot;;
+  transform: translate(2px, -50%);
+  transition: transform 200ms cubic-bezier(0, 0, 0.2, 1);
+  border-color: #fff;
+  background: #fff;
+}
+
+.form-switch .form-check-input:checked {
+  background: var(--blue);
+}
+
+.form-switch .form-check-input:checked::before {
+  transform: translate(14px, -50%);
+}
+
+.form-switch .form-check-input:focus-visible {
+  box-shadow: 0 0 0 2px var(--ring);
+  outline: none;
+}
+
+.form-range {
+  appearance: none;
+  display: block;
+  width: 100%;
+  flex: 1;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  accent-color: var(--primary);
+  height: calc(12px + 2 * var(--control-spacing, 12px));
+  min-height: calc(12px + 2 * var(--control-spacing, 12px));
+  outline: none;
+  border-radius: var(--radius-full);
+  color: var(--foreground);
+  background: transparent;
+}
+
+.form-range::-webkit-slider-runnable-track {
+  background: var(--form-range-track, var(--border));
+  height: 2px;
+  border-radius: var(--radius-full);
+}
+
+.form-range::-webkit-slider-thumb {
+  appearance: none;
+  width: 20px;
+  height: 20px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-full);
+  margin-top: -9px;
+  border-color: transparent;
+  background: currentColor;
+  box-shadow: var(--shadow-sm);
+}
+
+/* Outline the native track and thumb, preserving the larger input hit area. */
+.form-range:focus-visible::-webkit-slider-runnable-track {
+  outline: 2px auto Highlight;
+  outline-color: -webkit-focus-ring-color;
+}
+
+.form-range::-moz-range-track {
+  background: var(--form-range-track, var(--border));
+  height: 2px;
+  border-radius: var(--radius-full);
+}
+
+.form-range::-moz-range-thumb {
+  width: 20px;
+  height: 20px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-full);
+  border-color: transparent;
+  background: currentColor;
+  box-shadow: var(--shadow-sm);
+}
+
+.form-range:focus-visible::-moz-range-thumb {
+  outline: 2px solid Highlight;
+  outline-offset: 2px;
+}
+
+.form-range:disabled {
+  opacity: 1;
+  cursor: default;
+}
+
+.btn:not(.btn-primary, .viz-tile):is(
+  [aria-pressed=&quot;true&quot;],
+  [aria-selected=&quot;true&quot;],
+  .is-selected
+) {
+  border-color: transparent;
+  color: var(--primary-foreground);
+  background: var(--blue);
+}
+
+.btn.viz-tile:is([aria-pressed=&quot;true&quot;], [aria-selected=&quot;true&quot;], .is-selected) {
+  border-color: var(--primary);
+  box-shadow: inset 0 0 0 1px var(--primary);
+}
+
+.btn:focus-visible,
+.nav-link:focus-visible {
+  outline-offset: 2px;
+  outline: none;
+  box-shadow: 0 0 0 2px var(--ring);
+}
+
+.viz-carousel-controls :is(button, summary):focus-visible {
+  outline: 2px solid var(--ring) !important;
+  outline-offset: 2px !important;
+}
+
+/* Web recipes are the default, including on renderers without inline style queries. */
+@supports (border-radius: if(style(--corner-shape: round): 1px; else: 2px)) {
+  /* Match the host&#x27;s proportional text-sm scale at every text preference. */
+  .tooltip,
+  .viz-badge,
+  .btn,
+  .nav-link,
+  .form-control,
+  .form-select {
+    font-size: if(
+      style(--corner-shape: round): round(
+          nearest,
+          calc(var(--font-size-base) * 14 / 16),
+          1px
+        );
+        else: round(nearest, calc(var(--font-size-base) * 13 / 14), 1px)
+    );
+  }
+
+  .btn,
+  .nav-link,
+  .form-select {
+    border-radius: if(
+      style(--corner-shape: round): var(--radius-full); else: var(--radius-lg)
+    );
+  }
+
+  .form-check:not(.form-switch) .form-check-input[type=&quot;checkbox&quot;] {
+    border-radius: if(
+      style(--corner-shape: round): calc(var(--radius-sm) / 2);
+        else: calc(var(--radius-lg) * 0.4)
+    );
+  }
+
+  .tooltip {
+    font-weight: if(
+      style(--corner-shape: round): 600; else: var(--font-weight-normal)
+    );
+  }
+}
+
+@media (pointer: coarse) {
+  .viz-carousel:has(&gt; .viz-carousel-controls) {
+    min-height: calc(76px + var(--viz-carousel-picker-height, 0px));
+    padding-bottom: 76px;
+  }
+
+  .btn,
+  .nav-link,
+  .viz-carousel-controls button,
+  .viz-carousel-picker &gt; summary,
+  .form-control,
+  .form-select {
+    min-width: 44px;
+    min-height: 44px;
+  }
+
+  /* Keep small-screen WebKit from zooming when a text field receives focus. */
+  .form-control,
+  .form-select {
+    font-size: max(16px, calc(var(--font-size-base) * 14 / 16));
+    font-size: max(
+      16px,
+      round(nearest, calc(var(--font-size-base) * 14 / 16), 1px)
+    );
+  }
+  .form-control:is(
+    [type=&quot;file&quot;],
+    [type=&quot;date&quot;],
+    [type=&quot;datetime-local&quot;],
+    [type=&quot;month&quot;],
+    [type=&quot;week&quot;],
+    [type=&quot;time&quot;],
+    [type=&quot;color&quot;]
+  ) {
+    height: 44px;
+    min-height: 44px;
+    font-size: max(16px, calc(var(--font-size-base) * 14 / 16));
+    font-size: max(
+      16px,
+      round(nearest, calc(var(--font-size-base) * 14 / 16), 1px)
+    );
+  }
+
+  .form-control[type=&quot;file&quot;]::file-selector-button {
+    min-width: 44px;
+    min-height: 44px;
+  }
+
+  .form-control-color[type=&quot;color&quot;] {
+    width: 44px;
+    height: 44px;
+  }
+
+  .form-control:is(
+    [type=&quot;date&quot;],
+    [type=&quot;datetime-local&quot;],
+    [type=&quot;month&quot;],
+    [type=&quot;time&quot;],
+    [type=&quot;week&quot;]
+  ) {
+    min-width: 0;
+    max-width: 100%;
+    padding-block: 8px;
+  }
+
+  .form-check {
+    min-height: 44px;
+    padding-inline: 15px;
+  }
+
+  .form-check-input {
+    position: relative;
+  }
+
+  .form-check-input::after {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 44px;
+    height: 44px;
+    content: &quot;&quot;;
+    transform: translate(-50%, -50%);
+  }
+
+  .form-check-label {
+    display: inline-flex;
+    min-width: 44px;
+    min-height: 44px;
+    align-items: center;
+  }
+
+  .form-range {
+    height: 44px;
+    touch-action: pan-y;
+  }
+}
+
+svg {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+#widget &gt; svg {
+  width: 100%;
+}
+
+/* Model-authored chart rules can otherwise stretch icons after these styles load. */
+svg.lucide {
+  display: block;
+  width: var(--icon-size) !important;
+  height: var(--icon-size) !important;
+  flex: none;
+  margin: 0 !important;
+  stroke-width: 1.6;
+}
+
+.text-warning,
+.text-destructive {
+  color: var(--destructive);
+}
+
+html&gt;body{padding:0}&lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;script type=&quot;application/json&quot; id=&quot;codex-visualization-widget-state&quot;&gt;__CODEX_VISUALIZATION_WIDGET_STATE__&lt;/script&gt;
+&lt;script&gt;(() =&gt; {
+  const root = document.documentElement;
+  const mediaQuery = globalThis.matchMedia(&quot;(prefers-color-scheme: dark)&quot;);
+  const apply = Reflect.apply;
+  const isArray = Array.isArray;
+  const hasOwn = Object.hasOwn;
+  const parentWindow = globalThis.parent;
+  const stringify = JSON.stringify;
+  const parse = JSON.parse;
+  const encode = TextEncoder.prototype.encode.bind(new TextEncoder());
+  const initialStateElement = document.getElementById(
+    &quot;codex-visualization-widget-state&quot;,
+  );
+  const initialGlobals = parse(initialStateElement?.textContent ?? &quot;{}&quot;);
+  initialStateElement?.remove();
+  /** @type {Record&lt;string, unknown&gt; | null} */
+  let state = initialGlobals.widgetState ?? null;
+  const statePersistence = initialGlobals.statePersistence ?? &quot;none&quot;;
+  let nextStateRequestId = 0;
+  /** @type {Map&lt;number, { resolve: () =&gt; void; reject: (error: Error) =&gt; void; timeout: ReturnType&lt;typeof globalThis.setTimeout&gt;; serializedState: string }&gt;} */
+  const pendingStateWrites = new Map();
+  const persistenceError = () =&gt;
+    Object.assign(
+      new Error(&quot;The host could not persist the widget state update&quot;),
+      {
+        code: -32000,
+        data: { code: &quot;widget_state_persistence_failed&quot;, retryable: false },
+      },
+    );
+  /**
+   * @param {object} prototype
+   * @param {string} property
+   */
+  const getPrototypeGetter = (prototype, property) =&gt; {
+    // oxlint-disable-next-line typescript/unbound-method -- invoked through captured Reflect.apply
+    const getter = Object.getOwnPropertyDescriptor(prototype, property)?.get;
+    if (getter == null) {
+      throw new Error(`Missing ${property} getter`);
+    }
+    return getter;
+  };
+  const getMessageData = getPrototypeGetter(MessageEvent.prototype, &quot;data&quot;);
+  const getMessagePorts = getPrototypeGetter(MessageEvent.prototype, &quot;ports&quot;);
+  const getMessageSource = getPrototypeGetter(MessageEvent.prototype, &quot;source&quot;);
+  // oxlint-disable-next-line typescript/unbound-method -- captured before the untrusted fragment runs
+  const addHostMessageListener = MessagePort.prototype.addEventListener;
+  // oxlint-disable-next-line typescript/unbound-method -- captured before the untrusted fragment runs
+  const postHostMessage = MessagePort.prototype.postMessage;
+  // oxlint-disable-next-line typescript/unbound-method -- captured before the untrusted fragment runs
+  const startHostPort = MessagePort.prototype.start;
+  // oxlint-disable-next-line typescript/unbound-method -- captured before the untrusted fragment runs
+  const stopMessagePropagation = Event.prototype.stopImmediatePropagation;
+  /** @type {MessagePort | null} */
+  let hostPort = null;
+  const postToHost = (type, payload) =&gt; {
+    if (hostPort != null) {
+      apply(postHostMessage, hostPort, [{ type, ...payload }]);
+    }
+  };
+  const openExternal = ({ href }) =&gt; {
+    if (globalThis.navigator.userActivation?.isActive === true) {
+      postToHost(&quot;open-external&quot;, { href });
+    }
+  };
+  const sendFollowUpMessage = ({ context, prompt, title }) =&gt; {
+    if (globalThis.navigator.userActivation?.isActive === true) {
+      postToHost(&quot;follow-up&quot;, { context, prompt, title });
+    }
+    return Promise.resolve();
+  };
+  /**
+   * @param {Record&lt;string, unknown&gt; | ((previous: Record&lt;string, unknown&gt; | null) =&gt; Record&lt;string, unknown&gt;)} next
+   * @returns {Promise&lt;void&gt;}
+   */
+  const setWidgetState = async (next) =&gt; {
+    const nextState = typeof next === &quot;function&quot; ? next(state) : next;
+    if (
+      nextState == null ||
+      typeof nextState !== &quot;object&quot; ||
+      isArray(nextState)
+    ) {
+      throw new TypeError(&quot;Widget state must be a JSON object&quot;);
+    }
+    const inputState = stringify(
+      nextState,
+      (_key, /** @type {unknown} */ value) =&gt; {
+        if (
+          typeof value === &quot;undefined&quot; ||
+          typeof value === &quot;function&quot; ||
+          typeof value === &quot;symbol&quot; ||
+          (typeof value === &quot;number&quot; &amp;&amp; !Number.isFinite(value))
+        ) {
+          throw new TypeError(&quot;Widget state must be a JSON object&quot;);
+        }
+        return value;
+      },
+    );
+    const parsedState = parse(inputState);
+    if (
+      parsedState == null ||
+      typeof parsedState !== &quot;object&quot; ||
+      isArray(parsedState)
+    ) {
+      throw new TypeError(&quot;Widget state must be a JSON object&quot;);
+    }
+    const storedState = {
+      modelContent: null,
+      privateContent: null,
+      ...parsedState,
+    };
+    const serializedState = stringify(storedState);
+    if (encode(serializedState).length &gt; 16 * 1024) {
+      throw new TypeError(
+        &quot;Widget state must be a JSON object of at most 16 KiB&quot;,
+      );
+    }
+    if (
+      hasOwn(storedState, &quot;imageIds&quot;) &amp;&amp;
+      (!isArray(storedState.imageIds) ||
+        storedState.imageIds.some(
+          (/** @type {unknown} */ id) =&gt; typeof id !== &quot;string&quot;,
+        ))
+    ) {
+      throw new TypeError(&quot;Widget state imageIds must be an array of strings&quot;);
+    }
+    if (storedState.imageIds?.length &gt; 0) {
+      throw Object.assign(
+        new TypeError(&quot;Visualization state does not support image attachments&quot;),
+        { code: -32602, data: { code: &quot;images_unsupported&quot; } },
+      );
+    }
+    state = storedState;
+    globalThis.openai.widgetState = state;
+    globalThis.dispatchEvent(
+      new CustomEvent(&quot;openai:set_globals&quot;, {
+        detail: { globals: { widgetState: state } },
+      }),
+    );
+    if (statePersistence === &quot;none&quot;) {
+      throw persistenceError();
+    }
+    const id = ++nextStateRequestId;
+    return new Promise((resolve, reject) =&gt; {
+      const timeout = globalThis.setTimeout(() =&gt; {
+        pendingStateWrites.delete(id);
+        reject(persistenceError());
+      }, 30_000);
+      pendingStateWrites.set(id, { resolve, reject, timeout, serializedState });
+      postToHost(&quot;widget-state-write&quot;, { id, state: serializedState });
+    });
+  };
+  const syncTheme = () =&gt; {
+    const theme = mediaQuery.matches ? &quot;dark&quot; : &quot;light&quot;;
+    root.dataset.theme = theme;
+    globalThis.openai = {
+      ...globalThis.openai,
+      openExternal,
+      sendFollowUpMessage,
+      setWidgetState,
+      theme,
+      visualizationStyleVariables: {},
+      visualizationTheme: theme,
+      widgetState: state,
+      statePersistence,
+      stateModelContext: &quot;none&quot;,
+    };
+    globalThis.dispatchEvent(
+      new CustomEvent(&quot;openai:set_globals&quot;, {
+        detail: { globals: globalThis.openai },
+      }),
+    );
+  };
+  const sendHeight = () =&gt; {
+    postToHost(&quot;height&quot;, {
+      height: Math.ceil(
+        Math.max(
+          document.body.scrollHeight,
+          document.body.getBoundingClientRect().height,
+        ),
+      ),
+    });
+  };
+
+  globalThis.addEventListener(
+    &quot;message&quot;,
+    (event) =&gt; {
+      const data = apply(getMessageData, event, []);
+      const ports = apply(getMessagePorts, event, []);
+      const source = apply(getMessageSource, event, []);
+      if (
+        hostPort != null ||
+        source !== parentWindow ||
+        typeof data !== &quot;object&quot; ||
+        data?.type !== &quot;codex-visualization-initialize&quot; ||
+        !isArray(ports) ||
+        ports.length !== 1
+      ) {
+        return;
+      }
+      apply(stopMessagePropagation, event, []);
+      const nextHostPort = ports[0];
+      try {
+        apply(addHostMessageListener, nextHostPort, [
+          &quot;message&quot;,
+          (event) =&gt; {
+            const data = apply(getMessageData, event, []);
+            if (typeof data === &quot;object&quot; &amp;&amp; data?.type === &quot;measure&quot;) {
+              sendHeight();
+            } else if (
+              data?.type === &quot;preview-viewport&quot; &amp;&amp;
+              Number.isFinite(data.top) &amp;&amp;
+              Number.isFinite(data.height) &amp;&amp; data.height &gt; 0
+            ) {
+              globalThis.dispatchEvent(new CustomEvent(&quot;prompt-workshop:viewport&quot;, {
+                detail: { top: data.top, height: data.height },
+              }));
+            } else if (
+              typeof data === &quot;object&quot; &amp;&amp;
+              data?.type === &quot;widget-state-result&quot;
+            ) {
+              /** @type {unknown} */
+              const id = data.id;
+              if (typeof id !== &quot;number&quot;) {
+                return;
+              }
+              const pending = pendingStateWrites.get(id);
+              if (pending != null) {
+                pendingStateWrites.delete(id);
+                globalThis.clearTimeout(pending.timeout);
+                if (data.ok === true) {
+                  pending.resolve();
+                } else {
+                  pending.reject(persistenceError());
+                }
+              }
+            }
+          },
+        ]);
+        apply(startHostPort, nextHostPort, []);
+      } catch {
+        return;
+      }
+      hostPort = nextHostPort;
+      for (const [id, { serializedState }] of pendingStateWrites) {
+        postToHost(&quot;widget-state-write&quot;, { id, state: serializedState });
+      }
+      sendHeight();
+    },
+    { capture: true },
+  );
+  document.currentScript?.remove();
+  mediaQuery.addEventListener(&quot;change&quot;, syncTheme);
+  globalThis.addEventListener(&quot;click&quot;, (event) =&gt; {
+    if (event.defaultPrevented) {
+      return;
+    }
+    let element = null;
+    if (event.target instanceof globalThis.Element) {
+      element = event.target;
+    } else if (event.target instanceof globalThis.Node) {
+      element = event.target.parentElement;
+    }
+    const link = element?.closest(&quot;a[href]&quot;);
+    const href = link?.getAttribute(&quot;href&quot;);
+    if (href == null) {
+      return;
+    }
+    if (href.startsWith(&quot;#&quot;)) {
+      let id;
+      try {
+        id = decodeURIComponent(href.slice(1));
+      } catch {
+        return;
+      }
+      const target = id.length === 0 ? root : document.getElementById(id);
+      if (
+        target == null ||
+        globalThis.navigator.userActivation?.isActive !== true
+      ) {
+        return;
+      }
+      event.preventDefault();
+      postToHost(&quot;scroll-to&quot;, {
+        top: target.getBoundingClientRect().top + globalThis.scrollY,
+      });
+      return;
+    }
+    event.preventDefault();
+    openExternal({ href });
+  });
+  new ResizeObserver(sendHeight).observe(document.body);
+  syncTheme();
+})();
+&lt;/script&gt;
+&lt;style&gt;
+#pw-demo { --pw-bg:light-dark(#ffffff,#212121); --pw-soft:light-dark(#f7f7f7,#171717); --pw-raised:light-dark(#f2f2f2,#2f2f2f); --pw-text:light-dark(#202020,#ececec); --pw-muted:light-dark(#656565,#b4b4b4); --pw-line:light-dark(#e4e4e4,#414141); --pw-action:light-dark(#202020,#ececec); --pw-on-action:light-dark(#ffffff,#202020); --pw-green:light-dark(#236b4d,#8dd6b3); --pw-green-bg:light-dark(#edf7f1,#24392e); --pw-red:light-dark(#983a3a,#edaaaa); --pw-red-bg:light-dark(#fff0f0,#422b2b); --pw-edit-width:1.15fr; --pw-gap:24px; color:var(--pw-text); font:400 14px/1.55 -apple-system,BlinkMacSystemFont,&quot;Segoe UI&quot;,sans-serif; width:100%; }
+#pw-demo { position:relative; }
+#pw-demo * { box-sizing:border-box; }
+#pw-demo [hidden] { display:none !important; }
+#pw-demo button, #pw-demo input, #pw-demo textarea, #pw-demo select { font:inherit; }
+#pw-demo button { color:inherit; }
+#pw-demo button:disabled { opacity:.55; cursor:default; }
+#pw-demo button, #pw-demo select { min-height:36px; }
+#pw-demo .pw-demo-bar { display:flex; flex-wrap:wrap; align-items:center; gap:12px; padding:8px 104px 16px 0; }
+#pw-demo .pw-demo-bar label { font-weight:500; }
+#pw-demo .pw-demo-bar select { max-width:100%; flex:0 1 260px; padding:7px 32px 7px 12px; border:1px solid var(--pw-line); border-radius:10px; background:var(--pw-bg); color:var(--pw-text); }
+#pw-demo .pw-demo-caption { color:var(--pw-muted); font-size:12px; }
+#pw-demo .pw-app { position:relative; display:grid; grid-template-columns:210px minmax(0,1fr); background:var(--pw-bg); border:1px solid var(--pw-line); border-radius:18px; overflow:clip; }
+#pw-demo .pw-app[data-stage=&quot;workshop&quot;] { grid-template-columns:minmax(0,1fr); }
+#pw-demo .pw-main { min-width:0; }
+#pw-demo .pw-sidebar { display:flex; flex-direction:column; gap:24px; padding:18px 12px 12px; background:var(--pw-soft); border-right:1px solid var(--pw-line); min-width:0; }
+#pw-demo .pw-sidebar-top { display:flex; align-items:center; justify-content:space-between; padding:0 8px; min-height:30px; }
+#pw-demo .pw-sidebar-mark { display:grid; place-items:center; width:30px; height:30px; border:1px solid var(--pw-line); border-radius:50%; background:var(--pw-bg); }
+#pw-demo .pw-sidebar-close, #pw-demo .pw-sidebar-toggle, #pw-demo .pw-sidebar-shade { display:none; }
+#pw-demo .pw-sidebar-group { display:grid; gap:3px; }
+#pw-demo .pw-sidebar-group h2 { margin:0 8px 8px; font-size:12px; font-weight:500; color:var(--pw-muted); }
+#pw-demo .pw-sidebar-item { display:flex; align-items:center; gap:10px; width:100%; min-height:36px; padding:8px; border:0; border-radius:8px; background:transparent; text-align:left; font-size:13px; overflow-wrap:anywhere; }
+#pw-demo .pw-sidebar-item i { flex:none; }
+#pw-demo button.pw-sidebar-item:hover { background:var(--pw-raised); }
+#pw-demo .pw-sidebar-item[aria-current=&quot;page&quot;] { background:var(--pw-raised); font-weight:500; }
+#pw-demo .pw-sidebar-profile { display:flex; align-items:center; gap:10px; margin-top:auto; padding:10px 8px; border-top:1px solid var(--pw-line); }
+#pw-demo .pw-profile-avatar { display:grid; place-items:center; flex:none; width:32px; height:32px; border-radius:50%; background:var(--pw-raised); font-size:12px; font-weight:500; }
+#pw-demo .pw-sidebar-profile small { display:block; color:var(--pw-muted); font-size:11px; }
+#pw-demo .pw-header { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:12px; padding:18px 24px; border-bottom:1px solid var(--pw-line); }
+#pw-demo .pw-brand { display:flex; flex-wrap:wrap; align-items:center; gap:10px; max-width:100%; font-size:18px; font-weight:500; }
+#pw-demo .pw-brand small { font-size:12px; font-weight:400; color:var(--pw-muted); }
+#pw-demo .pw-steps { display:flex; flex-wrap:wrap; align-items:center; gap:8px; color:var(--pw-muted); font-size:12px; }
+#pw-demo .pw-step { display:flex; align-items:center; gap:6px; padding:3px 0; border:0; border-radius:6px; background:transparent; color:var(--pw-muted); font-size:12px; }
+#pw-demo .pw-step:hover:not(:disabled) { background:var(--pw-raised); color:var(--pw-text); }
+#pw-demo .pw-step:focus-visible { outline:2px solid var(--pw-muted); outline-offset:3px; }
+#pw-demo .pw-step span { display:inline-grid; place-items:center; border:1px solid var(--pw-line); border-radius:50%; width:23px; height:23px; }
+#pw-demo .pw-step.pw-active { color:var(--pw-text); font-weight:500; }
+#pw-demo .pw-step.pw-active span { color:var(--pw-on-action); background:var(--pw-action); border-color:var(--pw-action); }
+#pw-demo .pw-step-line { width:20px; height:1px; background:var(--pw-line); }
+#pw-demo .pw-button { display:inline-flex; align-items:center; justify-content:center; gap:7px; padding:8px 13px; border:1px solid var(--pw-line); border-radius:9px; background:var(--pw-bg); font-weight:500; }
+#pw-demo .pw-button:hover:not(:disabled) { background:var(--pw-raised); }
+#pw-demo .pw-button.pw-primary { background:var(--pw-action); color:var(--pw-on-action); border-color:var(--pw-action); }
+#pw-demo .pw-button.pw-primary:hover:not(:disabled) { opacity:.85; }
+#pw-demo .pw-button.pw-quiet { background:transparent; border-color:transparent; font-weight:400; }
+#pw-demo .pw-chat { max-width:740px; margin:auto; padding:28px 28px 24px; min-height:560px; display:flex; flex-direction:column; gap:22px; }
+#pw-demo .pw-context { margin:0; }
+#pw-demo .pw-context summary { display:flex; align-items:center; gap:8px; width:fit-content; color:var(--pw-muted); font-size:12px; }
+#pw-demo .pw-context summary::marker { color:var(--pw-muted); }
+#pw-demo .pw-context-content { margin-top:12px; padding:15px; border-left:2px solid var(--pw-line); display:grid; gap:12px; }
+#pw-demo .pw-context-message { margin:0; white-space:pre-wrap; }
+#pw-demo .pw-role { font-size:12px; color:var(--pw-muted); margin-bottom:4px; }
+#pw-demo .pw-user { align-self:flex-end; max-width:85%; background:var(--pw-raised); padding:14px 20px; border-radius:22px; white-space:pre-wrap; overflow-wrap:anywhere; }
+#pw-demo .pw-assistant { display:flex; align-items:flex-start; gap:12px; }
+#pw-demo .pw-avatar { display:grid; place-items:center; flex:none; width:30px; height:30px; border:1px solid var(--pw-line); border-radius:50%; background:var(--pw-bg); }
+#pw-demo .pw-assistant-body { min-width:0; flex:1; }
+#pw-demo .pw-assistant-body h2 { font-size:16px; font-weight:500; margin:2px 0 8px; }
+#pw-demo .pw-assistant-body p { margin:0 0 12px; }
+#pw-demo .pw-invite { background:var(--pw-soft); border:1px solid var(--pw-line); border-radius:14px; padding:18px; }
+#pw-demo .pw-row { display:flex; flex-wrap:wrap; align-items:center; gap:8px; }
+#pw-demo .pw-muted { color:var(--pw-muted); }
+#pw-demo .pw-small { font-size:12px; }
+#pw-demo .pw-composer { margin-top:auto; border:1px solid var(--pw-line); background:var(--pw-raised); border-radius:24px; padding:16px; }
+#pw-demo .pw-composer textarea { resize:vertical; width:100%; min-height:58px; border:0; background:transparent; color:var(--pw-text); padding:0; font-size:16px; }
+#pw-demo .pw-composer textarea:disabled { opacity:1; }
+#pw-demo .pw-composer-bottom { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-top:8px; }
+#pw-demo .pw-composer .pw-send-icon { border-radius:50%; width:36px; padding:0; }
+#pw-demo .pw-footer-note { margin:0; color:var(--pw-muted); font-size:12px; text-align:center; }
+#pw-demo .pw-workshop-top { padding:20px 24px; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:12px; }
+#pw-demo .pw-workshop-title { margin:0; font-weight:500; font-size:20px; }
+#pw-demo .pw-workshop-sub { margin:4px 0 0; color:var(--pw-muted); }
+#pw-demo .pw-workshop { padding:0 24px 24px; display:grid; grid-template-columns:minmax(0,var(--pw-edit-width)) minmax(0,1fr); gap:var(--pw-gap); align-items:start; }
+#pw-demo .pw-editor-side, #pw-demo .pw-suggestions-side { min-width:0; }
+@media (min-width:701px) {
+  #pw-demo .pw-editor-side { position:sticky; top:calc(var(--pw-viewport-top,0px) + var(--pw-sticky-inset,16px)); align-self:start; }
+  #pw-demo .pw-editor { max-height:var(--pw-editor-limit,max(270px,calc(var(--pw-viewport-height,100dvh) - 330px))); overflow-y:auto; }
+  #pw-demo.pw-entering .pw-editor-side, #pw-demo.pw-returning .pw-editor-side { position:static; }
+}
+#pw-demo .pw-section-heading { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px; }
+#pw-demo .pw-section-heading h3 { margin:0; font-size:14px; font-weight:500; }
+#pw-demo .pw-tag { color:var(--pw-muted); font-size:12px; }
+#pw-demo .pw-editor-wrap { border:1px solid var(--pw-line); border-radius:12px; overflow:hidden; background:var(--pw-bg); }
+#pw-demo .pw-editor-wrap:focus-within { border-color:var(--pw-muted); }
+#pw-demo .pw-editor { display:block; width:100%; min-height:270px; resize:vertical; border:0; padding:20px; background:transparent; color:var(--pw-text); font-size:16px; line-height:1.65; }
+#pw-demo .pw-editor-caption { padding:10px 16px; border-top:1px solid var(--pw-line); background:var(--pw-soft); color:var(--pw-muted); font-size:12px; }
+#pw-demo .pw-history { margin-top:24px; }
+#pw-demo .pw-timeline { display:flex; flex-wrap:wrap; gap:8px; position:relative; margin:12px 0; }
+#pw-demo .pw-version { display:flex; flex-direction:column; gap:4px; align-items:flex-start; text-align:left; min-width:106px; padding:10px 12px; border:1px solid var(--pw-line); border-radius:10px; background:var(--pw-bg); font-size:12px; }
+#pw-demo .pw-version[aria-pressed=&quot;true&quot;] { background:var(--pw-action); color:var(--pw-on-action); border-color:var(--pw-action); }
+#pw-demo .pw-version-label { font-weight:500; }
+#pw-demo .pw-version small { font:inherit; opacity:.8; }
+#pw-demo .pw-preview-note { margin-bottom:12px; padding:12px; border:1px solid var(--pw-line); background:var(--pw-soft); border-radius:10px; }
+#pw-demo .pw-diff { margin-top:12px; border:1px solid var(--pw-line); border-radius:10px; padding:14px; }
+#pw-demo .pw-diff p { margin:6px 0; white-space:pre-wrap; overflow-wrap:anywhere; }
+#pw-demo .pw-diff .pw-added { background:var(--pw-green-bg); color:var(--pw-green); padding:8px; border-radius:5px; }
+#pw-demo .pw-diff .pw-removed { background:var(--pw-red-bg); color:var(--pw-red); padding:8px; border-radius:5px; }
+#pw-demo .pw-card-list { display:grid; gap:12px; }
+#pw-demo .pw-card { border:1px solid var(--pw-line); border-radius:12px; padding:16px; background:var(--pw-bg); }
+#pw-demo .pw-card-top { display:flex; justify-content:space-between; flex-wrap:wrap; gap:6px; align-items:center; margin-bottom:8px; }
+#pw-demo .pw-card h4 { margin:0; font-size:14px; font-weight:500; }
+#pw-demo .pw-card-status { font-size:12px; color:var(--pw-muted); display:flex; align-items:center; gap:5px; }
+#pw-demo .pw-card-status.pw-covered { color:var(--pw-green); }
+#pw-demo .pw-card p { margin:0 0 12px; }
+#pw-demo .pw-card input { width:100%; border:1px solid var(--pw-line); border-radius:8px; padding:10px 12px; color:var(--pw-text); background:var(--pw-bg); font-size:16px; }
+#pw-demo .pw-card .pw-answer-controls { margin-top:10px; }
+#pw-demo .pw-rewrite-preview { margin-top:12px; padding:12px; border-radius:8px; background:var(--pw-soft); }
+#pw-demo .pw-rewrite-preview p { margin:4px 0 0; }
+#pw-demo .pw-chips { display:flex; flex-wrap:wrap; gap:6px; margin-top:8px; }
+#pw-demo .pw-chip { font-size:12px; border:1px solid var(--pw-line); background:var(--pw-soft); border-radius:7px; padding:5px 8px; }
+#pw-demo .pw-chip:hover { background:var(--pw-raised); }
+#pw-demo .pw-covered-copy { margin-bottom:0 !important; color:var(--pw-muted); font-size:12px; }
+#pw-demo .pw-workshop-bottom { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px; border-top:1px solid var(--pw-line); padding:16px 24px; background:var(--pw-soft); }
+#pw-demo .pw-notice { margin-top:10px; min-height:20px; color:var(--pw-muted); font-size:12px; }
+#pw-demo .pw-response { white-space:pre-wrap; overflow-wrap:anywhere; }
+#pw-demo .pw-sent-label { color:var(--pw-green); display:flex; align-items:center; gap:6px; margin-bottom:12px; font-size:12px; }
+#pw-demo .pw-workshop { min-height:480px; }
+#pw-demo .pw-flight-layer { position:absolute; inset:0; z-index:10; overflow:hidden; pointer-events:none; }
+#pw-demo .pw-flying-prompt { position:absolute; z-index:3; pointer-events:none; white-space:pre-wrap; overflow-wrap:anywhere; overflow:hidden; background:var(--pw-bg); color:var(--pw-text); border:1px solid var(--pw-line); border-radius:12px; padding:20px; font-size:16px; line-height:1.65; transform-origin:center; box-shadow:0 16px 44px light-dark(rgb(0 0 0 / .14),rgb(0 0 0 / .4)); }
+#pw-demo .pw-scene-before { position:absolute; z-index:1; pointer-events:none; overflow:hidden; }
+#pw-demo .pw-ripple-surface { position:absolute; z-index:2; overflow:hidden; border-radius:18px; pointer-events:none; }
+#pw-demo .pw-ripple { position:absolute; border-radius:50%; border:1.5px solid light-dark(rgb(103 147 158 / .44),rgb(169 212 220 / .45)); box-shadow:0 0 16px light-dark(rgb(111 173 187 / .2),rgb(165 222 233 / .15)),inset 0 0 14px light-dark(rgb(111 173 187 / .12),rgb(165 222 233 / .1)); background:transparent; }
+#pw-demo .pw-card-waiting { visibility:hidden; }
+#pw-demo .pw-sidebar-close, #pw-demo .pw-sidebar-toggle { display:none; }
+#pw-demo.pw-returning #pw-editor-wrap, #pw-demo.pw-returning #pw-final-prompt, #pw-demo.pw-returning #pw-composer-input { visibility:hidden; }
+#pw-demo.pw-response-pending #pw-sent-view .pw-assistant, #pw-demo.pw-response-pending #pw-sent-view .pw-sent-label, #pw-demo.pw-response-pending #pw-sent-view &gt; .pw-row { visibility:hidden; }
+#pw-demo .pw-editor[data-rewrite-phase=&quot;deleting&quot;]::selection { background-color:var(--pw-red-bg); color:var(--pw-red); }
+#pw-demo .pw-editor[data-rewrite-phase=&quot;typing&quot;]::selection { background-color:var(--pw-green-bg); color:var(--pw-green); }
+#pw-demo .pw-known { margin:0 0 14px; color:var(--pw-muted); font-size:12px; padding-left:10px; border-left:2px solid var(--pw-line); }
+#pw-demo .pw-ready { padding:24px 16px; text-align:center; color:var(--pw-muted); background:var(--pw-soft); border-radius:12px; }
+#pw-demo .pw-ready strong { display:block; margin-bottom:5px; color:var(--pw-text); font-weight:500; }
+#pw-demo .pw-completed { margin-top:18px; border-top:1px solid var(--pw-line); padding-top:14px; }
+#pw-demo .pw-completed summary { display:flex; align-items:center; gap:8px; font-weight:500; min-height:36px; }
+#pw-demo .pw-completed-list { display:grid; gap:10px; margin-top:12px; }
+#pw-demo .pw-archive-item { background:var(--pw-soft); }
+#pw-demo .pw-card.pw-card-done { background:var(--pw-green-bg); border-color:var(--pw-green); }
+#pw-demo .pw-card-done .pw-card-status { color:var(--pw-green); }
+#pw-demo .pw-ready p { margin:0; }
+@media (max-width:700px) { #pw-demo .pw-workshop { grid-template-columns:1fr; } #pw-demo .pw-header { padding:16px; } #pw-demo .pw-chat { padding:20px 16px; min-height:520px; } #pw-demo .pw-workshop-top { padding:18px 16px; } #pw-demo .pw-workshop { padding:0 16px 20px; } #pw-demo .pw-workshop-bottom { padding:16px; } #pw-demo .pw-demo-bar { padding-right:0; padding-top:58px; } #pw-demo .pw-demo-caption { width:100%; } }
+@media (max-width:700px) {
+  #pw-demo .pw-app { grid-template-columns:minmax(0,1fr); }
+  #pw-demo .pw-sidebar { display:none; }
+  #pw-demo .pw-sidebar-toggle, #pw-demo .pw-sidebar-close { display:inline-flex; padding:7px; }
+  #pw-demo .pw-app[data-sidebar-open=&quot;true&quot;] .pw-sidebar { display:flex; position:absolute; inset:0 auto 0 0; width:230px; max-width:85%; z-index:5; }
+  #pw-demo .pw-app[data-sidebar-open=&quot;true&quot;] .pw-sidebar-shade { display:block; position:absolute; inset:0; width:100%; height:100%; border:0; border-radius:0; background:light-dark(rgb(0 0 0 / .18),rgb(0 0 0 / .4)); z-index:4; }
+}
+@media (prefers-reduced-motion:no-preference) { #pw-demo .pw-editor-wrap.pw-updated { animation:pw-update .65s ease; } @keyframes pw-update { 30% { background:var(--pw-green-bg); } } }
+@media (pointer:coarse) { #pw-demo button, #pw-demo select, #pw-demo summary { min-height:44px; } }
+&lt;/style&gt;
+
+&lt;div id=&quot;pw-demo&quot;&gt;
+  &lt;div class=&quot;pw-demo-bar&quot;&gt;
+    &lt;label for=&quot;pw-example&quot;&gt;Example&lt;/label&gt;
+    &lt;select id=&quot;pw-example&quot; aria-label=&quot;Demonstration example&quot;&gt;
+      &lt;option value=&quot;portfolio&quot;&gt;Photography website&lt;/option&gt;
+      &lt;option value=&quot;study&quot;&gt;Biology study plan&lt;/option&gt;
+    &lt;/select&gt;
+    &lt;span class=&quot;pw-demo-caption&quot;&gt;Interactive demo · illustrative guidance&lt;/span&gt;
+  &lt;/div&gt;
+  &lt;section class=&quot;pw-app&quot; data-stage=&quot;chat&quot; data-sidebar-open=&quot;false&quot; aria-label=&quot;ChatGPT-style prompt workshop demonstration&quot;&gt;
+    &lt;aside id=&quot;pw-sidebar&quot; class=&quot;pw-sidebar&quot; aria-label=&quot;Sample projects and previous chats&quot;&gt;
+      &lt;div class=&quot;pw-sidebar-top&quot;&gt;
+        &lt;span class=&quot;pw-sidebar-mark&quot;&gt;&lt;i data-lucide=&quot;message-circle&quot; aria-hidden=&quot;true&quot;&gt;&lt;/i&gt;&lt;/span&gt;
+        &lt;button type=&quot;button&quot; id=&quot;pw-sidebar-close&quot; class=&quot;pw-button pw-quiet pw-sidebar-close cursor-interaction&quot; aria-label=&quot;Close sidebar&quot;&gt;&lt;i data-lucide=&quot;panel-left-close&quot; aria-hidden=&quot;true&quot;&gt;&lt;/i&gt; Close&lt;/button&gt;
+      &lt;/div&gt;
+      &lt;div class=&quot;pw-sidebar-group&quot; aria-label=&quot;Chat tools&quot;&gt;
+        &lt;div class=&quot;pw-sidebar-item&quot;&gt;&lt;i data-lucide=&quot;square-pen&quot; aria-hidden=&quot;true&quot;&gt;&lt;/i&gt; New chat&lt;/div&gt;
+        &lt;div class=&quot;pw-sidebar-item&quot;&gt;&lt;i data-lucide=&quot;search&quot; aria-hidden=&quot;true&quot;&gt;&lt;/i&gt; Search chats&lt;/div&gt;
+        &lt;div class=&quot;pw-sidebar-item&quot;&gt;&lt;i data-lucide=&quot;images&quot; aria-hidden=&quot;true&quot;&gt;&lt;/i&gt; Library&lt;/div&gt;
+      &lt;/div&gt;
+      &lt;section class=&quot;pw-sidebar-group&quot; aria-label=&quot;Sample projects&quot;&gt;
+        &lt;h2&gt;Projects&lt;/h2&gt;
+        &lt;div class=&quot;pw-sidebar-item&quot;&gt;&lt;i data-lucide=&quot;folder&quot; aria-hidden=&quot;true&quot;&gt;&lt;/i&gt; Thesis research&lt;/div&gt;
+        &lt;div class=&quot;pw-sidebar-item&quot;&gt;&lt;i data-lucide=&quot;folder&quot; aria-hidden=&quot;true&quot;&gt;&lt;/i&gt; Photography portfolio&lt;/div&gt;
+        &lt;div class=&quot;pw-sidebar-item&quot;&gt;&lt;i data-lucide=&quot;folder&quot; aria-hidden=&quot;true&quot;&gt;&lt;/i&gt; Biology 101&lt;/div&gt;
+      &lt;/section&gt;
+      &lt;nav class=&quot;pw-sidebar-group&quot; aria-label=&quot;Sample previous chats&quot;&gt;
+        &lt;h2&gt;Your chats&lt;/h2&gt;
+        &lt;button type=&quot;button&quot; class=&quot;pw-sidebar-item cursor-interaction&quot; data-demo-example=&quot;portfolio&quot; aria-current=&quot;page&quot;&gt;Photography website&lt;/button&gt;
+        &lt;button type=&quot;button&quot; class=&quot;pw-sidebar-item cursor-interaction&quot; data-demo-example=&quot;study&quot;&gt;Biology study plan&lt;/button&gt;
+      &lt;/nav&gt;
+      &lt;div class=&quot;pw-sidebar-profile&quot;&gt;&lt;span class=&quot;pw-profile-avatar&quot;&gt;JD&lt;/span&gt;&lt;div&gt;Jamie Davis&lt;small&gt;Demo account&lt;/small&gt;&lt;/div&gt;&lt;/div&gt;
+    &lt;/aside&gt;
+    &lt;button type=&quot;button&quot; id=&quot;pw-sidebar-shade&quot; class=&quot;pw-sidebar-shade cursor-interaction&quot; aria-label=&quot;Close sidebar&quot; hidden&gt;&lt;/button&gt;
+    &lt;div class=&quot;pw-main&quot;&gt;
+    &lt;header class=&quot;pw-header&quot;&gt;
+      &lt;div class=&quot;pw-brand&quot;&gt;&lt;button type=&quot;button&quot; id=&quot;pw-sidebar-toggle&quot; class=&quot;pw-button pw-quiet pw-sidebar-toggle cursor-interaction&quot; aria-label=&quot;Open sidebar&quot; aria-controls=&quot;pw-sidebar&quot; aria-expanded=&quot;false&quot;&gt;&lt;i data-lucide=&quot;panel-left&quot; aria-hidden=&quot;true&quot;&gt;&lt;/i&gt; Chats&lt;/button&gt; ChatGPT &lt;small id=&quot;pw-header-sub&quot;&gt;Photography website&lt;/small&gt;&lt;/div&gt;
+      &lt;nav class=&quot;pw-steps&quot; aria-label=&quot;Prompt journey&quot;&gt;
+        &lt;button type=&quot;button&quot; class=&quot;pw-step pw-active cursor-interaction&quot; data-step=&quot;chat&quot; aria-controls=&quot;pw-chat-view&quot;&gt;&lt;span aria-hidden=&quot;true&quot;&gt;1&lt;/span&gt; Chat&lt;/button&gt;
+        &lt;div class=&quot;pw-step-line&quot; aria-hidden=&quot;true&quot;&gt;&lt;/div&gt;
+        &lt;button type=&quot;button&quot; class=&quot;pw-step cursor-interaction&quot; data-step=&quot;workshop&quot; aria-controls=&quot;pw-workshop-view&quot;&gt;&lt;span aria-hidden=&quot;true&quot;&gt;2&lt;/span&gt; Workshop&lt;/button&gt;
+        &lt;div class=&quot;pw-step-line&quot; aria-hidden=&quot;true&quot;&gt;&lt;/div&gt;
+        &lt;button type=&quot;button&quot; class=&quot;pw-step cursor-interaction&quot; data-step=&quot;sent&quot; aria-controls=&quot;pw-sent-view&quot;&gt;&lt;span aria-hidden=&quot;true&quot;&gt;3&lt;/span&gt; Sent&lt;/button&gt;
+      &lt;/nav&gt;
+    &lt;/header&gt;
+    &lt;div id=&quot;pw-chat-view&quot; class=&quot;pw-chat&quot;&gt;
+      &lt;details id=&quot;pw-chat-context&quot; class=&quot;pw-context&quot;&gt;
+        &lt;summary class=&quot;cursor-interaction&quot;&gt;&lt;i data-lucide=&quot;messages-square&quot; aria-hidden=&quot;true&quot;&gt;&lt;/i&gt; Earlier conversation&lt;/summary&gt;
+        &lt;div id=&quot;pw-chat-context-content&quot; class=&quot;pw-context-content&quot;&gt;&lt;/div&gt;
+      &lt;/details&gt;
+      &lt;div id=&quot;pw-chat-prompt&quot; class=&quot;pw-user&quot;&gt;&lt;/div&gt;
+      &lt;div class=&quot;pw-assistant&quot;&gt;
+        &lt;span class=&quot;pw-avatar&quot;&gt;&lt;i data-lucide=&quot;sparkles&quot; aria-hidden=&quot;true&quot;&gt;&lt;/i&gt;&lt;/span&gt;
+        &lt;div class=&quot;pw-assistant-body&quot;&gt;
+          &lt;div id=&quot;pw-invitation&quot; class=&quot;pw-invite&quot;&gt;
+            &lt;h2 id=&quot;pw-invite-title&quot;&gt;A little more detail could help.&lt;/h2&gt;
+            &lt;p id=&quot;pw-invite-copy&quot;&gt;&lt;/p&gt;
+            &lt;div class=&quot;pw-row&quot;&gt;
+              &lt;button type=&quot;button&quot; id=&quot;pw-yes&quot; class=&quot;pw-button pw-primary cursor-interaction&quot;&gt;Yes, improve it &lt;i data-lucide=&quot;arrow-right&quot; aria-hidden=&quot;true&quot;&gt;&lt;/i&gt;&lt;/button&gt;
+              &lt;button type=&quot;button&quot; id=&quot;pw-no&quot; class=&quot;pw-button cursor-interaction&quot;&gt;No, send as is&lt;/button&gt;
+            &lt;/div&gt;
+          &lt;/div&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+      &lt;div class=&quot;pw-composer&quot;&gt;
+        &lt;label for=&quot;pw-composer-input&quot; class=&quot;pw-role&quot;&gt;Message ChatGPT&lt;/label&gt;
+        &lt;textarea id=&quot;pw-composer-input&quot; placeholder=&quot;Choose an example above to try another prompt&quot; aria-label=&quot;Message composer, waiting for your prompt decision&quot; disabled&gt;&lt;/textarea&gt;
+        &lt;div class=&quot;pw-composer-bottom&quot;&gt;
+          &lt;span id=&quot;pw-composer-note&quot; class=&quot;pw-small pw-muted&quot; role=&quot;status&quot;&gt;Your prompt is waiting for your decision above.&lt;/span&gt;
+          &lt;button type=&quot;button&quot; id=&quot;pw-compose-send&quot; class=&quot;pw-button pw-primary pw-send-icon cursor-interaction&quot; aria-label=&quot;Send draft&quot; disabled&gt;&lt;i data-lucide=&quot;arrow-up&quot; aria-hidden=&quot;true&quot;&gt;&lt;/i&gt;&lt;/button&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+      &lt;p class=&quot;pw-footer-note&quot;&gt;Demonstration only. No messages are sent to a model.&lt;/p&gt;
+    &lt;/div&gt;
+
+    &lt;div id=&quot;pw-workshop-view&quot; hidden&gt;
+      &lt;div class=&quot;pw-workshop-top&quot;&gt;
+        &lt;div&gt;&lt;h2 class=&quot;pw-workshop-title&quot;&gt;Prompt workshop&lt;/h2&gt;&lt;p class=&quot;pw-workshop-sub&quot;&gt;Shape your request. Keep what matters to you.&lt;/p&gt;&lt;/div&gt;
+        &lt;button type=&quot;button&quot; id=&quot;pw-back&quot; class=&quot;pw-button pw-quiet cursor-interaction&quot;&gt;&lt;i data-lucide=&quot;arrow-left&quot; aria-hidden=&quot;true&quot;&gt;&lt;/i&gt; Back to chat&lt;/button&gt;
+      &lt;/div&gt;
+      &lt;div class=&quot;pw-workshop&quot;&gt;
+        &lt;section class=&quot;pw-editor-side&quot; aria-label=&quot;Prompt editor design&quot;&gt;
+          &lt;div class=&quot;pw-section-heading&quot;&gt;&lt;h3&gt;&lt;label for=&quot;pw-editor&quot;&gt;Your prompt&lt;/label&gt;&lt;/h3&gt;&lt;span class=&quot;pw-tag&quot; id=&quot;pw-edit-state&quot;&gt;Editable · current version&lt;/span&gt;&lt;/div&gt;
+          &lt;div id=&quot;pw-preview-note&quot; class=&quot;pw-preview-note&quot; hidden&gt;
+            &lt;div class=&quot;pw-row&quot;&gt;&lt;span id=&quot;pw-preview-label&quot;&gt;&lt;/span&gt;&lt;button type=&quot;button&quot; id=&quot;pw-current&quot; class=&quot;pw-button pw-quiet cursor-interaction&quot;&gt;Return to current&lt;/button&gt;&lt;/div&gt;
+          &lt;/div&gt;
+          &lt;div id=&quot;pw-editor-wrap&quot; class=&quot;pw-editor-wrap&quot;&gt;
+            &lt;textarea id=&quot;pw-editor&quot; class=&quot;pw-editor&quot; spellcheck=&quot;true&quot; aria-describedby=&quot;pw-editor-caption&quot;&gt;&lt;/textarea&gt;
+            &lt;div id=&quot;pw-editor-caption&quot; class=&quot;pw-editor-caption&quot;&gt;Each confirmed answer rewrites its paragraph. You can also edit directly.&lt;/div&gt;
+          &lt;/div&gt;
+          &lt;div id=&quot;pw-notice&quot; class=&quot;pw-notice&quot; role=&quot;status&quot; aria-live=&quot;polite&quot;&gt;&lt;/div&gt;
+          &lt;section class=&quot;pw-history&quot; aria-label=&quot;Prompt version history&quot;&gt;
+            &lt;div class=&quot;pw-section-heading&quot;&gt;&lt;h3&gt;Version history&lt;/h3&gt;&lt;span class=&quot;pw-tag&quot; id=&quot;pw-version-count&quot;&gt;1 version&lt;/span&gt;&lt;/div&gt;
+            &lt;div id=&quot;pw-timeline&quot; class=&quot;pw-timeline&quot; aria-label=&quot;Select a prompt version&quot;&gt;&lt;/div&gt;
+            &lt;div class=&quot;pw-row&quot;&gt;
+              &lt;button type=&quot;button&quot; id=&quot;pw-compare&quot; class=&quot;pw-button pw-quiet cursor-interaction&quot; aria-expanded=&quot;false&quot; aria-controls=&quot;pw-diff&quot;&gt;&lt;i data-lucide=&quot;git-compare-arrows&quot; aria-hidden=&quot;true&quot;&gt;&lt;/i&gt; Compare changes&lt;/button&gt;
+              &lt;button type=&quot;button&quot; id=&quot;pw-restore&quot; class=&quot;pw-button cursor-interaction&quot; hidden&gt;&lt;i data-lucide=&quot;rotate-ccw&quot; aria-hidden=&quot;true&quot;&gt;&lt;/i&gt; Restore this version&lt;/button&gt;
+            &lt;/div&gt;
+            &lt;div id=&quot;pw-diff&quot; class=&quot;pw-diff&quot; hidden&gt;&lt;/div&gt;
+          &lt;/section&gt;
+        &lt;/section&gt;
+        &lt;section class=&quot;pw-suggestions-side&quot; aria-label=&quot;Prompt suggestions&quot;&gt;
+          &lt;div class=&quot;pw-section-heading&quot;&gt;&lt;h3&gt;Suggestions&lt;/h3&gt;&lt;span class=&quot;pw-tag&quot;&gt;Answer in any order&lt;/span&gt;&lt;/div&gt;
+          &lt;details class=&quot;pw-context&quot; style=&quot;margin-bottom:14px&quot;&gt;
+            &lt;summary class=&quot;cursor-interaction&quot;&gt;&lt;i data-lucide=&quot;messages-square&quot; aria-hidden=&quot;true&quot;&gt;&lt;/i&gt; Using your conversation&lt;/summary&gt;
+            &lt;div id=&quot;pw-workshop-context-content&quot; class=&quot;pw-context-content&quot;&gt;&lt;/div&gt;
+          &lt;/details&gt;
+          &lt;div id=&quot;pw-known&quot; class=&quot;pw-known&quot;&gt;&lt;/div&gt;
+          &lt;div id=&quot;pw-cards&quot; class=&quot;pw-card-list&quot;&gt;&lt;/div&gt;
+          &lt;div id=&quot;pw-ready&quot; class=&quot;pw-ready&quot; hidden&gt;&lt;strong&gt;Ready when you are&lt;/strong&gt;&lt;p&gt;Your prompt is ready to send. You can revisit an answer below.&lt;/p&gt;&lt;/div&gt;
+          &lt;details id=&quot;pw-completed&quot; class=&quot;pw-completed&quot; hidden&gt;
+            &lt;summary class=&quot;cursor-interaction&quot;&gt;&lt;i data-lucide=&quot;circle-check&quot; aria-hidden=&quot;true&quot;&gt;&lt;/i&gt;&lt;span id=&quot;pw-completed-label&quot;&gt;Completed&lt;/span&gt;&lt;/summary&gt;
+            &lt;div id=&quot;pw-completed-list&quot; class=&quot;pw-completed-list&quot;&gt;&lt;/div&gt;
+          &lt;/details&gt;
+        &lt;/section&gt;
+      &lt;/div&gt;
+      &lt;footer class=&quot;pw-workshop-bottom&quot;&gt;
+        &lt;span class=&quot;pw-small pw-muted&quot;&gt;Suggestions are optional. Send whenever you’re ready.&lt;/span&gt;
+        &lt;button type=&quot;button&quot; id=&quot;pw-finish&quot; class=&quot;pw-button pw-primary cursor-interaction&quot;&gt;Send current prompt &lt;i data-lucide=&quot;arrow-up&quot; aria-hidden=&quot;true&quot;&gt;&lt;/i&gt;&lt;/button&gt;
+      &lt;/footer&gt;
+    &lt;/div&gt;
+
+    &lt;div id=&quot;pw-sent-view&quot; class=&quot;pw-chat&quot; hidden&gt;
+      &lt;div class=&quot;pw-sent-label&quot;&gt;&lt;i data-lucide=&quot;check&quot; aria-hidden=&quot;true&quot;&gt;&lt;/i&gt; &lt;span id=&quot;pw-send-route&quot;&gt;&lt;/span&gt;&lt;/div&gt;
+      &lt;div id=&quot;pw-final-prompt&quot; class=&quot;pw-user&quot;&gt;&lt;/div&gt;
+      &lt;div class=&quot;pw-assistant&quot;&gt;
+        &lt;span class=&quot;pw-avatar&quot;&gt;&lt;i data-lucide=&quot;sparkles&quot; aria-hidden=&quot;true&quot;&gt;&lt;/i&gt;&lt;/span&gt;
+        &lt;div class=&quot;pw-assistant-body&quot;&gt;&lt;div class=&quot;pw-role&quot;&gt;Illustrative response&lt;/div&gt;&lt;div id=&quot;pw-response&quot; class=&quot;pw-response&quot;&gt;&lt;/div&gt;&lt;/div&gt;
+      &lt;/div&gt;
+      &lt;div class=&quot;pw-row&quot;&gt;&lt;button type=&quot;button&quot; id=&quot;pw-return-edit&quot; class=&quot;pw-button cursor-interaction&quot;&gt;&lt;i data-lucide=&quot;pencil&quot; aria-hidden=&quot;true&quot;&gt;&lt;/i&gt; Reopen workshop&lt;/button&gt;&lt;/div&gt;
+      &lt;p class=&quot;pw-footer-note&quot;&gt;Demonstration only. This example response does not measure model quality.&lt;/p&gt;
+    &lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/section&gt;
+&lt;/div&gt;
+
+&lt;script&gt;
+(() =&gt; {
+  const root = document.getElementById(&#x27;pw-demo&#x27;);
+  const el = id =&gt; root.querySelector(&#x27;#&#x27; + id);
+  const examples = {
+    portfolio: {
+      title:&#x27;Photography website&#x27;, prompt:&#x27;Help me make a website for my photography. I want it to show my work well.\n\nI’m not sure who to design it for, so help me figure out what visitors need.\n\nGive me something I can use to get started.&#x27;, invite:&#x27;Your prompt leaves a few things open. Want to clarify them together before sending?&#x27;,
+      context:[[&#x27;You&#x27;,&#x27;I’m putting together a collection of my street photographs.&#x27;],[&#x27;ChatGPT&#x27;,&#x27;What would you like to create with them?&#x27;]],
+      cards:[
+        {id:&#x27;purpose&#x27;, label:&#x27;Purpose&#x27;, section:0, sectionLabel:&#x27;Purpose&#x27;, question:&#x27;What should the website help you do?&#x27;, why:&#x27;This rewrites the opening paragraph around your goal.&#x27;, placeholder:&#x27;Describe the main purpose&#x27;, choices:[&#x27;Express my artistic identity&#x27;,&#x27;Attract photography clients&#x27;,&#x27;Share a personal collection&#x27;]},
+        {id:&#x27;audience&#x27;, label:&#x27;Audience&#x27;, section:1, sectionLabel:&#x27;Audience&#x27;, question:&#x27;Who will visit the website?&#x27;, why:&#x27;This rewrites the paragraph about your visitors.&#x27;, placeholder:&#x27;Who is this for?&#x27;, choices:[&#x27;Other photographers&#x27;,&#x27;Potential clients&#x27;,&#x27;Friends and family&#x27;]},
+        {id:&#x27;deliverable&#x27;, label:&#x27;First result&#x27;, section:2, sectionLabel:&#x27;First result&#x27;, question:&#x27;What would you like me to produce first?&#x27;, why:&#x27;This rewrites the final paragraph to specify the result.&#x27;, placeholder:&#x27;Choose or describe the result&#x27;, choices:[&#x27;A working HTML website&#x27;,&#x27;Three layout ideas&#x27;,&#x27;A content outline&#x27;]},
+        {id:&#x27;subject&#x27;, label:&#x27;Subject&#x27;, question:&#x27;What kind of photography?&#x27;, context:&#x27;Street photography&#x27;, why:&#x27;You already supplied this in the conversation.&#x27;}
+      ]
+    },
+    study: {
+      title:&#x27;Biology study plan&#x27;, prompt:&#x27;Help me prepare for my biology exam. I want to cover everything and feel more confident.\n\nI can study a bit each day, so make a schedule I can follow.\n\nGive me some ways to practice and see if I understand the material.&#x27;, invite:&#x27;Your prompt leaves a few things open. Want to clarify them together before sending?&#x27;,
+      context:[[&#x27;You&#x27;,&#x27;My biology exam is in two weeks.&#x27;],[&#x27;ChatGPT&#x27;,&#x27;I can help you prepare. What would you like to work on?&#x27;]],
+      cards:[
+        {id:&#x27;topics&#x27;, label:&#x27;Exam topics&#x27;, section:0, sectionLabel:&#x27;Focus&#x27;, question:&#x27;Which topics will the exam cover?&#x27;, why:&#x27;This rewrites the opening paragraph around the exam material.&#x27;, placeholder:&#x27;For example, cell biology and genetics&#x27;, choices:[&#x27;Cell biology and genetics&#x27;,&#x27;Evolution and ecology&#x27;]},
+        {id:&#x27;time&#x27;, label:&#x27;Daily study time&#x27;, section:1, sectionLabel:&#x27;Schedule&#x27;, question:&#x27;How much time can you study each day?&#x27;, why:&#x27;This rewrites the schedule paragraph to fit your available time.&#x27;, placeholder:&#x27;Your realistic daily study time&#x27;, choices:[&#x27;30 minutes&#x27;,&#x27;45 minutes&#x27;,&#x27;1 hour&#x27;]},
+        {id:&#x27;practice&#x27;, label:&#x27;Practice&#x27;, section:2, sectionLabel:&#x27;Practice&#x27;, question:&#x27;Would you like short practice quizzes, with the answers separate so you can check yourself?&#x27;, why:&#x27;This rewrites the final paragraph to describe how you want to practice.&#x27;, placeholder:&#x27;Your preference&#x27;, choices:[&#x27;Yes, keep answers separate&#x27;,&#x27;No, use review activities&#x27;]},
+        {id:&#x27;deadline&#x27;, label:&#x27;Deadline&#x27;, question:&#x27;When is the exam?&#x27;, context:&#x27;In two weeks&#x27;, why:&#x27;You already supplied this in the conversation.&#x27;}
+      ]
+    }
+  };
+  let scenario = &#x27;portfolio&#x27;;
+  let state;
+  let pendingSave;
+  let activeAnswers = {};
+  let editingAnswer = null;
+  let busy = false;
+  let entering = false;
+  let revealed = null;
+  let effectEpoch = 0;
+  let activeRewrite = null;
+  let flight = null;
+  let sidebarOpen = false;
+  let returning = false;
+  let previewViewport = null;
+  let pinnedViewportHeight = null;
+  const reducedMotion = () =&gt; matchMedia(&#x27;(prefers-reduced-motion: reduce)&#x27;).matches;
+  const states = {};
+  const fresh = key =&gt; ({draft:examples[key].prompt, original:examples[key].prompt, stage:&#x27;chat&#x27;, chatDraft:false, skipped:[], answers:{}, versions:[{text:examples[key].prompt,label:&#x27;Original prompt&#x27;,answers:{}}], preview:null, compare:false, route:&#x27;&#x27;});
+  const icons = () =&gt; { if(globalThis.lucide) lucide.createIcons({attrs:{width:16,height:16}}); };
+  const pause = ms =&gt; new Promise(resolve=&gt;setTimeout(resolve,ms));
+  function setBusy(value) {
+    busy=value;root.dataset.busy=String(value);
+    el(&#x27;pw-editor&#x27;).readOnly=value||state.preview!==null;
+    el(&#x27;pw-composer-input&#x27;).readOnly=value;
+    el(&#x27;pw-compose-send&#x27;).disabled=value||!state.chatDraft||!state.draft.trim();
+    el(&#x27;pw-no&#x27;).disabled=returning||!state.draft.trim();
+    el(&#x27;pw-back&#x27;).disabled=returning;
+    el(&#x27;pw-finish&#x27;).disabled=returning;
+    for(const step of root.querySelectorAll(&#x27;[data-step]&#x27;))step.disabled=value||(step.dataset.step===&#x27;sent&#x27;&amp;&amp;!state.draft.trim());
+    el(&#x27;pw-timeline&#x27;).closest(&#x27;.pw-history&#x27;).inert=value;
+    el(&#x27;pw-cards&#x27;).inert=value;el(&#x27;pw-completed&#x27;).inert=value;
+    el(&#x27;pw-finish&#x27;).firstChild.textContent=value&amp;&amp;activeRewrite?&#x27;Finish &amp; send &#x27;:&#x27;Send current prompt &#x27;;
+    el(&#x27;pw-workshop-view&#x27;).setAttribute(&#x27;aria-busy&#x27;,String(value));
+  }
+  async function animateElement(node,frames,duration,options={}) {
+    if(reducedMotion()||!duration)return true;
+    try {await node.animate(frames,{duration,easing:&#x27;cubic-bezier(.22,.75,.24,1)&#x27;,...options}).finished;return true;}catch{return false;}
+  }
+  function tween(duration,draw,epoch) {
+    if(reducedMotion()){draw(1);return Promise.resolve(true);}
+    return new Promise(resolve=&gt;{
+      const start=performance.now();
+      function step(now){if(epoch!==effectEpoch){resolve(false);return;}const progress=Math.min(1,(now-start)/duration);draw(progress);if(progress&lt;1)requestAnimationFrame(step);else resolve(true);}
+      requestAnimationFrame(step);
+    });
+  }
+  function cancelEffects() {
+    effectEpoch++;
+    for(const animation of root.getAnimations({subtree:true}))animation.cancel();
+    if(flight){flight.remove();flight=null;}
+    root.querySelector(&#x27;.pw-app&#x27;).style.clipPath=&#x27;&#x27;;
+    root.style.height=&#x27;&#x27;;root.style.overflow=&#x27;&#x27;;
+    delete root.dataset.transition;
+    root.classList.remove(&#x27;pw-entering&#x27;,&#x27;pw-returning&#x27;,&#x27;pw-response-pending&#x27;);
+    returning=false;
+    entering=false;revealed=null;
+    const pending=activeRewrite;activeRewrite=null;
+    setBusy(false);
+    if(pending&amp;&amp;pending.owner===state)checkpoint(pending.card.sectionLabel+&#x27; clarified&#x27;);
+    const editor = el(&#x27;pw-editor&#x27;);
+    delete editor.dataset.rewritePhase;
+    if (state) editor.value = state.draft;
+    if (pending) editor.setSelectionRange(editor.selectionEnd, editor.selectionEnd);
+    editor.style.minHeight = &#x27;270px&#x27;;
+  }
+  function cardRects(){return new Map([...el(&#x27;pw-cards&#x27;).children].map(node=&gt;[node.dataset.card,node.getBoundingClientRect().top]));}
+  function moveRemaining(previous){for(const node of el(&#x27;pw-cards&#x27;).children){const old=previous.get(node.dataset.card);if(old!==undefined){const delta=old-node.getBoundingClientRect().top;if(Math.abs(delta)&gt;1)animateElement(node,[{transform:&#x27;translateY(&#x27;+delta+&#x27;px)&#x27;},{transform:&#x27;translateY(0)&#x27;}],280);}}}
+  async function collapseCard(card,node,label,epoch) {
+    const status=node.querySelector(&#x27;.pw-card-status&#x27;);status.textContent=&#x27;✓ &#x27;+label;node.classList.add(&#x27;pw-card-done&#x27;);
+    for(const control of node.querySelectorAll(&#x27;button,input&#x27;))control.disabled=true;
+    await pause(reducedMotion()?0:260);
+    if(epoch!==effectEpoch)return false;
+    const height=node.getBoundingClientRect().height;node.style.overflow=&#x27;hidden&#x27;;
+    // Hold the collapsed layout until renderCards removes it, so lower cards never jump back.
+    await animateElement(node,[{maxHeight:height+&#x27;px&#x27;,opacity:1,paddingTop:&#x27;16px&#x27;,paddingBottom:&#x27;16px&#x27;,transform:&#x27;translateX(0)&#x27;},{maxHeight:&#x27;0px&#x27;,opacity:0,paddingTop:&#x27;0px&#x27;,paddingBottom:&#x27;0px&#x27;,transform:&#x27;translateX(14px)&#x27;}],260,{fill:&#x27;forwards&#x27;});
+    return epoch===effectEpoch;
+  }
+  async function animateRewrite(card, answer, node) {
+    if (busy || state.preview !== null) return;
+    flushManual();
+
+    const before = state.draft;
+    const changed = replaceSection(card, answer);
+    if (!changed) return;
+
+    const epoch = ++effectEpoch;
+    const finalText = state.draft;
+    const editor = el(&#x27;pw-editor&#x27;);
+    const originalEnd = changed.start + changed.oldLength;
+    const prefix = before.slice(0, changed.start);
+    const suffix = before.slice(originalEnd);
+
+    activeRewrite = {owner: state, card};
+    setBusy(true);
+    el(&#x27;pw-edit-state&#x27;).textContent = &#x27;Rewriting &#x27; + card.sectionLabel.toLowerCase() + &#x27;\u2026&#x27;;
+    el(&#x27;pw-editor-caption&#x27;).textContent = &#x27;Updating this paragraph. The rest of your prompt stays in place.&#x27;;
+    editor.value = finalText;
+    fitEditor();
+    const finalHeight = editor.scrollHeight;
+    editor.value = before;
+    fitEditor();
+    const reserve = Math.max(finalHeight, editor.scrollHeight);
+    const limit = parseFloat(getComputedStyle(editor).maxHeight) || reserve;
+    editor.style.minHeight = Math.min(reserve, limit) + &#x27;px&#x27;;
+    editor.focus({preventScroll:true});
+    notify(&#x27;Rewriting your &#x27; + card.sectionLabel.toLowerCase() + &#x27; paragraph\u2026&#x27;);
+
+    if (!reducedMotion()) {
+      editor.dataset.rewritePhase = &#x27;deleting&#x27;;
+      editor.setSelectionRange(changed.start, originalEnd);
+      await pause(500);
+      if (epoch !== effectEpoch) return;
+    }
+
+    if (!reducedMotion()) {
+      editor.value = prefix + suffix;
+      editor.setSelectionRange(changed.start, changed.start);
+      delete editor.dataset.rewritePhase;
+      await pause(300);
+      if (epoch !== effectEpoch) return;
+    }
+
+    if (!reducedMotion()) {
+      const characters = typeof Intl.Segmenter === &#x27;function&#x27;
+        ? Array.from(new Intl.Segmenter().segment(changed.replacement), part =&gt; part.segment)
+        : Array.from(changed.replacement);
+      const duration = characters.length * 1000 / 30;
+      editor.dataset.rewritePhase = &#x27;typing&#x27;;
+      let painted = 0;
+      const completed = await tween(duration, progress =&gt; {
+        const count = Math.min(characters.length, Math.floor(progress * characters.length) + 1);
+        if (painted === count) return;
+        const written = characters.slice(0, count).join(&#x27;&#x27;);
+        const end = changed.start + written.length;
+        editor.value = prefix + written + suffix;
+        editor.setSelectionRange(end - characters[count - 1].length, end);
+        painted = count;
+      }, epoch);
+      if (!completed) return;
+    }
+
+    delete editor.dataset.rewritePhase;
+    editor.value = finalText;
+    const end = changed.start + changed.replacement.length;
+    editor.setSelectionRange(end, end);
+    editor.style.minHeight = &#x27;270px&#x27;;
+    fitEditor();
+
+    activeRewrite = null;
+    editingAnswer = null;
+    checkpoint(card.sectionLabel + &#x27; clarified&#x27;);
+    renderChat();
+    if (!await collapseCard(card, node, &#x27;Updated&#x27;, epoch)) return;
+    const previous = cardRects();
+    setBusy(false);
+    renderCards();
+    renderHistory();
+    moveRemaining(previous);
+    icons();
+    notify(card.sectionLabel + &#x27; rewritten and saved. Find the answer in Completed.&#x27;);
+  }
+  async function skipCard(card,node) {
+    if(busy||state.preview!==null)return;
+    state.skipped=[...new Set([...state.skipped,card.id])];editingAnswer=null;
+    const epoch=++effectEpoch;setBusy(true);
+    if(!await collapseCard(card,node,&#x27;Skipped&#x27;,epoch))return;
+    const previous=cardRects();setBusy(false);renderCards();moveRemaining(previous);icons();notify(card.label+&#x27; skipped. Its paragraph is unchanged.&#x27;);
+  }
+  async function enterWorkshop(source) {
+    const epoch=++effectEpoch;
+    if(reducedMotion()){render();setBusy(false);el(&#x27;pw-editor&#x27;).focus();return;}
+    entering=true;revealed=new Set();setBusy(true);root.classList.add(&#x27;pw-entering&#x27;);render();
+    const app=root.querySelector(&#x27;.pw-app&#x27;);
+    const bounds=root.getBoundingClientRect(),appRect=app.getBoundingClientRect(),target=el(&#x27;pw-editor&#x27;).getBoundingClientRect();
+    root.style.height=source.rootHeight+&#x27;px&#x27;;root.style.overflow=&#x27;clip&#x27;;
+    const scene=source.scene;
+    scene.classList.add(&#x27;pw-scene-before&#x27;);scene.inert=true;scene.setAttribute(&#x27;aria-hidden&#x27;,&#x27;true&#x27;);
+    Object.assign(scene.style,{left:(appRect.left-bounds.left)+&#x27;px&#x27;,top:(appRect.top-bounds.top)+&#x27;px&#x27;,width:appRect.width+&#x27;px&#x27;,height:source.appHeight+&#x27;px&#x27;});
+    const clone=document.createElement(&#x27;div&#x27;);clone.className=&#x27;pw-flying-prompt&#x27;;clone.setAttribute(&#x27;aria-hidden&#x27;,&#x27;true&#x27;);clone.textContent=state.draft;
+    const layer=document.createElement(&#x27;div&#x27;);layer.className=&#x27;pw-flight-layer&#x27;;layer.setAttribute(&#x27;aria-hidden&#x27;,&#x27;true&#x27;);layer.append(scene,clone);root.append(layer);flight=layer;
+    const cx=target.left+target.width/2-appRect.left,cy=target.top+target.height/2-appRect.top;
+    app.style.clipPath=&#x27;circle(0px at &#x27;+cx+&#x27;px &#x27;+cy+&#x27;px)&#x27;;
+    const startX=source.rect.left-bounds.left,startY=source.rect.top-bounds.top;
+    const endX=target.left-bounds.left,endY=target.top-bounds.top;
+    const mix=(a,b,t)=&gt;a+(b-a)*t;
+    const raised=getComputedStyle(root).getPropertyValue(&#x27;--pw-raised&#x27;);
+    clone.style.background=raised;root.dataset.transition=&#x27;jump&#x27;;
+    function position(t,lift){
+      Object.assign(clone.style,{left:mix(startX,endX,t)+&#x27;px&#x27;,top:(mix(startY,endY,t)-lift)+&#x27;px&#x27;,width:mix(source.rect.width,target.width,t)+&#x27;px&#x27;,height:mix(source.rect.height,target.height,t)+&#x27;px&#x27;,fontSize:mix(source.fontSize,16,t)+&#x27;px&#x27;,lineHeight:String(mix(source.lineHeight,1.65,t)),paddingTop:mix(source.paddingTop,20,t)+&#x27;px&#x27;,paddingBottom:mix(source.paddingBottom,20,t)+&#x27;px&#x27;,borderRadius:mix(22,12,t)+&#x27;px&#x27;});
+    }
+    position(0,0);
+    if(!await tween(130,p=&gt;position(0,10*(1-Math.pow(1-p,3))),epoch))return;
+    clone.style.background=&#x27;var(--pw-bg)&#x27;;
+    if(!await tween(600,p=&gt;{
+      const t=p&lt;.5?4*p*p*p:1-Math.pow(-2*p+2,3)/2;
+      position(t,10*(1-t)+4*t*(1-t)*58);
+    },epoch))return;
+    root.dataset.transition=&#x27;ripple&#x27;;
+    animateElement(clone,[{transform:&#x27;translateY(0) scaleY(1)&#x27;},{offset:.35,transform:&#x27;translateY(3px) scaleY(.986)&#x27;},{transform:&#x27;translateY(0) scaleY(1)&#x27;}],190);
+    const surface=document.createElement(&#x27;div&#x27;);surface.className=&#x27;pw-ripple-surface&#x27;;
+    Object.assign(surface.style,{left:(appRect.left-bounds.left)+&#x27;px&#x27;,top:(appRect.top-bounds.top)+&#x27;px&#x27;,width:appRect.width+&#x27;px&#x27;,height:appRect.height+&#x27;px&#x27;});
+    const ring=document.createElement(&#x27;div&#x27;);ring.className=&#x27;pw-ripple&#x27;;surface.append(ring);layer.insertBefore(surface,clone);
+    const maxRadius=Math.max(...[[0,0],[appRect.width,0],[0,appRect.height],[appRect.width,appRect.height]].map(([x,y])=&gt;Math.hypot(x-cx,y-cy)))+24;
+    const promptRadius=Math.hypot(target.width,target.height)/2+12;
+    const first=el(&#x27;pw-cards&#x27;).firstElementChild;
+    const firstRect=first?.getBoundingClientRect();
+    const cardRadius=firstRect?Math.max(...[[firstRect.left,firstRect.top],[firstRect.right,firstRect.top],[firstRect.left,firstRect.bottom],[firstRect.right,firstRect.bottom]].map(([x,y])=&gt;Math.hypot(x-appRect.left-cx,y-appRect.top-cy))):maxRadius;
+    let cardsArrival=null,handedOff=false;
+    async function arriveCards(){
+      for(const node of [...el(&#x27;pw-cards&#x27;).children]){
+        if(epoch!==effectEpoch)return;
+        revealed.add(node.dataset.card);node.classList.remove(&#x27;pw-card-waiting&#x27;);
+        animateElement(node,[{opacity:0,transform:&#x27;translateX(20px) scale(.985)&#x27;},{opacity:1,transform:&#x27;translateX(0) scale(1)&#x27;}],300);
+        await pause(200);
+      }
+      await pause(100);
+    }
+    if(!await tween(900,p=&gt;{
+      const progress=1-Math.pow(1-p,1.7),radius=maxRadius*progress;
+      root.style.height=mix(source.rootHeight,bounds.height,progress)+&#x27;px&#x27;;
+      scene.style.height=mix(source.appHeight,appRect.height,progress)+&#x27;px&#x27;;
+      app.style.clipPath=&#x27;circle(&#x27;+radius+&#x27;px at &#x27;+cx+&#x27;px &#x27;+cy+&#x27;px)&#x27;;
+      const mask=&#x27;radial-gradient(circle at &#x27;+cx+&#x27;px &#x27;+cy+&#x27;px, transparent &#x27;+radius+&#x27;px, black &#x27;+(radius+2)+&#x27;px)&#x27;;
+      scene.style.maskImage=mask;
+      Object.assign(ring.style,{left:(cx-radius)+&#x27;px&#x27;,top:(cy-radius)+&#x27;px&#x27;,width:(radius*2)+&#x27;px&#x27;,height:(radius*2)+&#x27;px&#x27;,opacity:String(Math.min(1,p*12)*Math.min(1,(1-p)*4))});
+      if(!handedOff&amp;&amp;radius&gt;=promptRadius){handedOff=true;clone.style.opacity=&#x27;0&#x27;;animateElement(clone,[{opacity:1},{opacity:0}],140);}
+      if(!cardsArrival&amp;&amp;radius&gt;=cardRadius)cardsArrival=arriveCards();
+    },epoch))return;
+    root.style.height=&#x27;&#x27;;root.style.overflow=&#x27;&#x27;;
+    app.style.clipPath=&#x27;&#x27;;scene.remove();surface.remove();clone.remove();
+    if(!cardsArrival)cardsArrival=arriveCards();
+    await cardsArrival;if(epoch!==effectEpoch)return;
+    layer.remove();flight=null;root.classList.remove(&#x27;pw-entering&#x27;);delete root.dataset.transition;entering=false;
+    revealed=null;setBusy(false);renderCards();renderHistory();icons();el(&#x27;pw-editor&#x27;).focus();
+  }
+  function fitEditor() {
+    const editor=el(&#x27;pw-editor&#x27;);
+    if(el(&#x27;pw-workshop-view&#x27;).hidden)return;
+    const limit=parseFloat(getComputedStyle(editor).maxHeight);
+    if(Number.isFinite(limit))editor.style.minHeight=Math.min(parseFloat(editor.style.minHeight)||270,limit)+&#x27;px&#x27;;
+    editor.style.height=&#x27;auto&#x27;;
+    editor.style.height=Math.max(270,editor.scrollHeight)+&#x27;px&#x27;;
+  }
+  function syncPinnedPanel() {
+    const height=previewViewport?.height||window.innerHeight;
+    root.style.setProperty(&#x27;--pw-viewport-top&#x27;,(previewViewport?.top||0)+&#x27;px&#x27;);
+    root.style.setProperty(&#x27;--pw-viewport-height&#x27;,height+&#x27;px&#x27;);
+    if(pinnedViewportHeight!==height){pinnedViewportHeight=height;fitEditor();}
+    const panel=root.querySelector(&#x27;.pw-editor-side&#x27;);
+    if(state.stage===&#x27;workshop&#x27;&amp;&amp;matchMedia(&#x27;(min-width:701px)&#x27;).matches){
+      const surroundingHeight=panel.offsetHeight-el(&#x27;pw-editor&#x27;).offsetHeight;
+      // Leave travel space within the suggestion column before the footer stops the pin.
+      const panelLimit=Math.min(height-32,root.querySelector(&#x27;.pw-suggestions-side&#x27;).offsetHeight-80);
+      const limit=Math.max(270,panelLimit-surroundingHeight)+&#x27;px&#x27;;
+      if(root.style.getPropertyValue(&#x27;--pw-editor-limit&#x27;)!==limit){
+        root.style.setProperty(&#x27;--pw-editor-limit&#x27;,limit);fitEditor();
+      }
+    }
+    // Taller panels scroll far enough to expose their bottom instead of trapping history.
+    const panelHeight=panel.getBoundingClientRect().height;
+    root.style.setProperty(&#x27;--pw-sticky-inset&#x27;,Math.min(16,height-panelHeight-16)+&#x27;px&#x27;);
+  }
+  function fitComposer(){
+    const composer=el(&#x27;pw-composer-input&#x27;);
+    if(el(&#x27;pw-chat-view&#x27;).hidden)return;
+    composer.style.height=&#x27;auto&#x27;;
+    composer.style.height=Math.max(58,composer.scrollHeight)+&#x27;px&#x27;;
+  }
+  const notify = message =&gt; { el(&#x27;pw-notice&#x27;).textContent=message; };
+  function checkpoint(label) {
+    clearTimeout(pendingSave);
+    if(state.draft!==state.versions[state.versions.length-1].text) state.versions.push({text:state.draft,label,answers:{...state.answers}});
+    state.preview=null;
+    renderHistory();
+  }
+  function flushManual() {
+    clearTimeout(pendingSave);
+    checkpoint(&#x27;Manual edit&#x27;);
+  }
+  function renderContext(target) {
+    target.replaceChildren();
+    examples[scenario].context.forEach(([role,text])=&gt;{
+      const block=document.createElement(&#x27;div&#x27;);
+      const label=document.createElement(&#x27;div&#x27;); label.className=&#x27;pw-role&#x27;; label.textContent=role;
+      const content=document.createElement(&#x27;p&#x27;);content.className=&#x27;pw-context-message&#x27;;content.textContent=text;
+      block.append(label,content); target.append(block);
+    });
+  }
+  function coverage(card) {
+    if(card.context) return {kind:&#x27;context&#x27;,text:card.context};
+    const answer=state.answers[card.id];
+    if(answer &amp;&amp; state.draft.includes(rewriteSection(card,answer))) return {kind:&#x27;draft&#x27;,text:rewriteSection(card,answer)};
+    return null;
+  }
+  function rewriteSection(card,answer) {
+    const clean=answer.trim().replace(/[.!?]+$/,&#x27;&#x27;);
+    if(scenario===&#x27;portfolio&#x27;) {
+      if(card.id===&#x27;purpose&#x27;) {
+        const goal={&#x27;Express my artistic identity&#x27;:&#x27;expresses my artistic identity&#x27;,&#x27;Attract photography clients&#x27;:&#x27;attracts photography clients&#x27;,&#x27;Share a personal collection&#x27;:&#x27;shares my personal collection&#x27;}[answer];
+        return goal?&#x27;Help me make a website for my street photography that &#x27;+goal+&#x27; and shows my work well.&#x27;:&#x27;Help me make a website for my street photography that shows my work well. My main goal is to &#x27;+clean+&#x27;.&#x27;;
+      }
+      if(card.id===&#x27;audience&#x27;) {
+        const audience={&#x27;Other photographers&#x27;:&#x27;other photographers&#x27;,&#x27;Potential clients&#x27;:&#x27;potential clients&#x27;,&#x27;Friends and family&#x27;:&#x27;friends and family&#x27;}[answer]||clean;
+        return &#x27;Design it for &#x27;+audience+&#x27;, with language and navigation that make it easy for them to explore my work.&#x27;;
+      }
+      const result={&#x27;A working HTML website&#x27;:&#x27;Start by creating a working HTML website I can use as a first version.&#x27;,&#x27;Three layout ideas&#x27;:&#x27;Start with three layout ideas I can compare before choosing a direction.&#x27;,&#x27;A content outline&#x27;:&#x27;Start with a content outline I can use to organize the website.&#x27;}[answer];
+      return result||&#x27;To get started, please produce &#x27;+clean+&#x27;.&#x27;;
+    }
+    if(card.id===&#x27;topics&#x27;) {
+      const topics={&#x27;Cell biology and genetics&#x27;:&#x27;cell biology and genetics&#x27;,&#x27;Evolution and ecology&#x27;:&#x27;evolution and ecology&#x27;}[answer]||clean;
+      return &#x27;Help me prepare for my biology exam in two weeks. Cover &#x27;+topics+&#x27;, and help me build confidence with the exam material.&#x27;;
+    }
+    if(card.id===&#x27;time&#x27;) return &#x27;Create a day-by-day schedule for the next two weeks that fits &#x27;+clean+&#x27; of studying each day.&#x27;;
+    if(answer===&#x27;Yes, keep answers separate&#x27;) return &#x27;Include short practice quizzes to check my understanding. Put the answers in a separate section so I can try the questions before checking them.&#x27;;
+    if(answer===&#x27;No, use review activities&#x27;) return &#x27;Focus on review activities instead of practice quizzes, and suggest ways to check my understanding.&#x27;;
+    return &#x27;Help me practice and check my understanding in this way: &#x27;+clean+&#x27;.&#x27;;
+  }
+  function replaceSection(card, answer) {
+    const sections = state.draft.split(/(\n\s*\n)/);
+    const parts = sections.filter((part, position) =&gt; position % 2 === 0);
+    const old = state.answers[card.id]
+      ? rewriteSection(card, state.answers[card.id])
+      : examples[scenario].prompt.split(&#x27;\n\n&#x27;)[card.section];
+    let index = parts.findIndex(part =&gt; part === old);
+    if (index &lt; 0 &amp;&amp; parts.length === 3) index = card.section;
+    if (index &lt; 0) {
+      notify(&#x27;This paragraph has changed. Restore an earlier version or edit it directly before applying this suggestion.&#x27;);
+      return null;
+    }
+
+    const sectionIndex = index * 2;
+    const start = sections.slice(0, sectionIndex).join(&#x27;&#x27;).length;
+    const oldLength = sections[sectionIndex].length;
+    const replacement = rewriteSection(card, answer);
+    sections[sectionIndex] = replacement;
+    state.draft = sections.join(&#x27;&#x27;);
+    state.answers[card.id] = answer;
+    return {start, oldLength, replacement};
+  }
+  function renderCards() {
+    const container=el(&#x27;pw-cards&#x27;);
+    const archive=el(&#x27;pw-completed-list&#x27;);
+    const known=examples[scenario].cards.filter(card=&gt;card.context).map(card=&gt;card.label+&#x27;: &#x27;+card.context);
+    el(&#x27;pw-known&#x27;).textContent=&#x27;From conversation · &#x27;+known.join(&#x27; · &#x27;);
+    let completedCount=0,skippedCount=0,activeCount=0;
+    const focused=document.activeElement;
+    const focusId=focused &amp;&amp; container.contains(focused)?focused.id:null;
+    const selection=focusId &amp;&amp; typeof focused.selectionStart===&#x27;number&#x27;?[focused.selectionStart,focused.selectionEnd]:null;
+    container.replaceChildren();
+    archive.replaceChildren();
+    examples[scenario].cards.forEach(card=&gt;{
+      if(card.context)return;
+      const covered=editingAnswer===card.id?null:coverage(card);
+      const skipped=state.skipped.includes(card.id);
+      const archived=!!covered||skipped;
+      if(covered)completedCount++;else if(skipped)skippedCount++;else activeCount++;
+      const article=document.createElement(&#x27;article&#x27;);article.className=&#x27;pw-card&#x27;+(archived?&#x27; pw-archive-item&#x27;:&#x27;&#x27;);article.dataset.card=card.id;
+      if(!archived &amp;&amp; revealed &amp;&amp; !revealed.has(card.id))article.classList.add(&#x27;pw-card-waiting&#x27;);
+      const top=document.createElement(&#x27;div&#x27;);top.className=&#x27;pw-card-top&#x27;;
+      const title=document.createElement(&#x27;h4&#x27;);title.textContent=card.label;
+      const status=document.createElement(&#x27;span&#x27;);status.className=&#x27;pw-card-status&#x27;+(covered?&#x27; pw-covered&#x27;:&#x27;&#x27;);
+      status.textContent=covered?(covered.kind===&#x27;context&#x27;?&#x27;From conversation&#x27;:&#x27;Section updated&#x27;):(skipped?&#x27;Skipped&#x27;:&#x27;Optional&#x27;);
+      top.append(title,status);article.append(top);
+      if(covered) {
+        const p=document.createElement(&#x27;p&#x27;);p.className=&#x27;pw-covered-copy&#x27;;p.textContent=covered.text;article.append(p);
+        if(covered.kind===&#x27;draft&#x27;) {
+          const change=document.createElement(&#x27;button&#x27;);change.type=&#x27;button&#x27;;change.className=&#x27;pw-button pw-quiet cursor-interaction&#x27;;change.textContent=&#x27;Change answer&#x27;;change.disabled=state.preview!==null;
+          change.addEventListener(&#x27;click&#x27;,()=&gt;{if(busy)return;activeAnswers[card.id]=state.answers[card.id];editingAnswer=card.id;renderCards();const returned=el(&#x27;pw-cards&#x27;).querySelector(&#x27;[data-card=&quot;&#x27;+card.id+&#x27;&quot;]&#x27;);animateElement(returned,[{transform:&#x27;translateX(16px)&#x27;,opacity:0},{transform:&#x27;translateX(0)&#x27;,opacity:1}],220);el(&#x27;pw-answer-&#x27;+card.id).focus();});article.append(change);
+        }
+      } else if(skipped) {
+        const p=document.createElement(&#x27;p&#x27;);p.className=&#x27;pw-covered-copy&#x27;;p.textContent=&#x27;This suggestion won’t change your prompt.&#x27;;article.append(p);
+        const reconsider=document.createElement(&#x27;button&#x27;);reconsider.type=&#x27;button&#x27;;reconsider.className=&#x27;pw-button pw-quiet cursor-interaction&#x27;;reconsider.textContent=&#x27;Reconsider&#x27;;
+        reconsider.disabled=state.preview!==null;
+        reconsider.addEventListener(&#x27;click&#x27;,()=&gt;{if(busy)return;state.skipped=state.skipped.filter(id=&gt;id!==card.id);renderCards();});article.append(reconsider);
+      } else {
+        const question=document.createElement(&#x27;p&#x27;);question.textContent=card.question;article.append(question);
+        const input=document.createElement(&#x27;input&#x27;);input.id=&#x27;pw-answer-&#x27;+card.id;input.type=&#x27;text&#x27;;input.placeholder=card.placeholder;input.setAttribute(&#x27;aria-label&#x27;,card.question);input.value=activeAnswers[card.id]||&#x27;&#x27;;article.append(input);
+        const choices=document.createElement(&#x27;div&#x27;);choices.className=&#x27;pw-chips&#x27;;
+        (card.choices||[]).forEach(choice=&gt;{
+          const chip=document.createElement(&#x27;button&#x27;);chip.type=&#x27;button&#x27;;chip.className=&#x27;pw-chip cursor-interaction&#x27;;chip.textContent=choice;
+          chip.disabled=state.preview!==null;
+          chip.addEventListener(&#x27;click&#x27;,()=&gt;{input.value=choice;activeAnswers[card.id]=choice;add.disabled=false;updatePreview();input.focus();});choices.append(chip);
+        });article.append(choices);
+        const controls=document.createElement(&#x27;div&#x27;);controls.className=&#x27;pw-row pw-answer-controls&#x27;;
+        const preview=document.createElement(&#x27;div&#x27;);preview.className=&#x27;pw-rewrite-preview&#x27;;
+        const previewLabel=document.createElement(&#x27;div&#x27;);previewLabel.className=&#x27;pw-small pw-muted&#x27;;previewLabel.textContent=&#x27;Suggested &#x27;+card.sectionLabel.toLowerCase()+&#x27; paragraph&#x27;;
+        const previewCopy=document.createElement(&#x27;p&#x27;);preview.append(previewLabel,previewCopy);article.append(preview);
+        const updatePreview=()=&gt;{preview.hidden=!input.value.trim();previewCopy.textContent=input.value.trim()?rewriteSection(card,input.value.trim()):&#x27;&#x27;;};updatePreview();
+        const add=document.createElement(&#x27;button&#x27;);add.type=&#x27;button&#x27;;add.className=&#x27;pw-button pw-primary cursor-interaction&#x27;;add.textContent=&#x27;Update section&#x27;;add.disabled=!input.value.trim() || state.preview!==null;
+        const skip=document.createElement(&#x27;button&#x27;);skip.type=&#x27;button&#x27;;skip.className=&#x27;pw-button pw-quiet cursor-interaction&#x27;;skip.textContent=&#x27;Skip&#x27;;skip.disabled=state.preview!==null;
+        input.disabled=state.preview!==null;
+        input.addEventListener(&#x27;input&#x27;,()=&gt;{activeAnswers[card.id]=input.value;add.disabled=!input.value.trim() || state.preview!==null;updatePreview();});
+        const apply=()=&gt;{
+          const answer=input.value.trim().replace(/\r?\n/g,&#x27; &#x27;);if(!answer || state.preview!==null||busy)return;
+          animateRewrite(card,answer,article);
+        };
+        add.addEventListener(&#x27;click&#x27;,apply);
+        input.addEventListener(&#x27;keydown&#x27;,event=&gt;{if(event.key===&#x27;Enter&#x27;){event.preventDefault();apply();}});
+        skip.addEventListener(&#x27;click&#x27;,()=&gt;skipCard(card,article));
+        controls.append(add,skip);article.append(controls);
+        const why=document.createElement(&#x27;p&#x27;);why.className=&#x27;pw-small pw-muted&#x27;;why.style.marginTop=&#x27;12px&#x27;;why.style.marginBottom=&#x27;0&#x27;;why.textContent=card.why;article.append(why);
+      }
+      (archived?archive:container).append(article);
+    });
+    el(&#x27;pw-completed&#x27;).hidden=completedCount+skippedCount===0;
+    el(&#x27;pw-completed-label&#x27;).textContent=&#x27;Completed (&#x27;+completedCount+&#x27;)&#x27;+(skippedCount?&#x27; · Skipped (&#x27;+skippedCount+&#x27;)&#x27;:&#x27;&#x27;);
+    el(&#x27;pw-ready&#x27;).hidden=activeCount&gt;0||busy;
+    if(focusId) {
+      const restored=el(focusId);if(restored&amp;&amp;!restored.disabled){restored.focus();if(selection)restored.setSelectionRange(...selection);}
+    }
+  }
+  function renderHistory() {
+    const selected=state.preview===null?state.versions.length-1:state.preview;
+    el(&#x27;pw-version-count&#x27;).textContent=state.versions.length+&#x27; &#x27;+(state.versions.length===1?&#x27;version&#x27;:&#x27;versions&#x27;);
+    const timeline=el(&#x27;pw-timeline&#x27;);timeline.replaceChildren();
+    state.versions.forEach((version,index)=&gt;{
+      const button=document.createElement(&#x27;button&#x27;);button.type=&#x27;button&#x27;;button.className=&#x27;pw-version cursor-interaction&#x27;;button.dataset.version=index;
+      button.setAttribute(&#x27;aria-pressed&#x27;,String(index===selected));
+      const label=document.createElement(&#x27;span&#x27;);label.className=&#x27;pw-version-label&#x27;;label.textContent=&#x27;v&#x27;+(index+1)+(index===state.versions.length-1?&#x27; · Current&#x27;:&#x27;&#x27;);
+      const reason=document.createElement(&#x27;small&#x27;);reason.textContent=version.label;button.append(label,reason);
+      button.addEventListener(&#x27;click&#x27;,()=&gt;{
+        flushManual();
+        state.preview=index===state.versions.length-1?null:index;
+        el(&#x27;pw-editor&#x27;).value=state.preview===null?state.draft:state.versions[index].text;
+        renderHistory();renderCards();notify(state.preview===null?&#x27;Current draft selected.&#x27;:&#x27;Previewing v&#x27;+(index+1)+&#x27;. Your current draft is preserved.&#x27;);
+      });timeline.append(button);
+    });
+    const previewing=state.preview!==null;
+    el(&#x27;pw-editor&#x27;).readOnly=previewing||busy;
+    el(&#x27;pw-preview-note&#x27;).hidden=!previewing;
+    el(&#x27;pw-preview-label&#x27;).textContent=previewing?&#x27;Previewing v&#x27;+(selected+1):&#x27;&#x27;;
+    el(&#x27;pw-edit-state&#x27;).textContent=previewing?&#x27;Earlier version · read only&#x27;:&#x27;Editable · current version&#x27;;
+    el(&#x27;pw-editor-caption&#x27;).textContent=previewing?&#x27;Restore to make this version your editable draft.&#x27;:&#x27;Each confirmed answer rewrites its paragraph. You can also edit directly.&#x27;;
+    fitEditor();
+    el(&#x27;pw-restore&#x27;).hidden=!previewing;
+    el(&#x27;pw-compare&#x27;).disabled=selected===0;
+    el(&#x27;pw-compare&#x27;).setAttribute(&#x27;aria-expanded&#x27;,String(state.compare&amp;&amp;selected&gt;0));
+    el(&#x27;pw-diff&#x27;).hidden=!state.compare||selected===0;
+    el(&#x27;pw-diff&#x27;).replaceChildren();
+    if(state.compare&amp;&amp;selected&gt;0) {
+      const before=state.versions[selected-1].text.split(&#x27;\n&#x27;).filter(line=&gt;line.trim());
+      const after=state.versions[selected].text.split(&#x27;\n&#x27;).filter(line=&gt;line.trim());
+      const header=document.createElement(&#x27;div&#x27;);header.className=&#x27;pw-small pw-muted&#x27;;header.textContent=&#x27;Changes from v&#x27;+selected+&#x27; to v&#x27;+(selected+1);el(&#x27;pw-diff&#x27;).append(header);
+      before.filter(line=&gt;!after.includes(line)).forEach(line=&gt;{const p=document.createElement(&#x27;p&#x27;);p.className=&#x27;pw-removed&#x27;;p.textContent=&#x27;Removed: &#x27;+line;el(&#x27;pw-diff&#x27;).append(p);});
+      after.filter(line=&gt;!before.includes(line)).forEach(line=&gt;{const p=document.createElement(&#x27;p&#x27;);p.className=&#x27;pw-added&#x27;;p.textContent=&#x27;Added: &#x27;+line;el(&#x27;pw-diff&#x27;).append(p);});
+      if(before.join(&#x27;\n&#x27;)===after.join(&#x27;\n&#x27;)) {const p=document.createElement(&#x27;p&#x27;);p.textContent=&#x27;Only spacing changed.&#x27;;el(&#x27;pw-diff&#x27;).append(p);}
+    }
+  }
+  function renderChat() {
+    const example=examples[scenario];
+    el(&#x27;pw-chat-prompt&#x27;).textContent=state.draft;
+    el(&#x27;pw-chat-prompt&#x27;).hidden=state.chatDraft;
+    el(&#x27;pw-invite-title&#x27;).textContent=state.chatDraft?&#x27;Your prompt is saved as a draft&#x27;:&#x27;A little more detail could help.&#x27;;
+    el(&#x27;pw-invite-copy&#x27;).textContent=state.chatDraft?&#x27;Edit your draft below, return to the workshop, or send it when you’re ready.&#x27;:state.versions.length&gt;1?&#x27;Your revised draft is saved. Continue shaping it, or send it as it is.&#x27;:example.invite;
+    el(&#x27;pw-yes&#x27;).firstChild.textContent=state.chatDraft?&#x27;Continue in workshop &#x27;:state.versions.length&gt;1?&#x27;Yes, keep improving &#x27;:&#x27;Yes, improve it &#x27;;
+    el(&#x27;pw-no&#x27;).textContent=state.chatDraft?&#x27;Send draft&#x27;:&#x27;No, send as is&#x27;;
+    el(&#x27;pw-no&#x27;).disabled=returning||!state.draft.trim();
+    const composer=el(&#x27;pw-composer-input&#x27;);
+    composer.disabled=!state.chatDraft;composer.readOnly=busy;
+    composer.value=state.chatDraft?state.draft:&#x27;&#x27;;
+    composer.setAttribute(&#x27;aria-label&#x27;,state.chatDraft?&#x27;Edit your saved prompt draft&#x27;:&#x27;Message composer, waiting for your prompt decision&#x27;);
+    el(&#x27;pw-composer-note&#x27;).textContent=state.chatDraft?&#x27;Saved draft · edit or send when you’re ready.&#x27;:&#x27;Your prompt is waiting for your decision above.&#x27;;
+    el(&#x27;pw-compose-send&#x27;).disabled=busy||!state.chatDraft||!state.draft.trim();
+    fitComposer();
+  }
+  function responseText() {
+    const details=examples[scenario].cards.map(card=&gt;{const c=coverage(card);return c?card.label+&#x27;: &#x27;+c.text:null;}).filter(Boolean);
+    const intro={portfolio:&#x27;I would develop a starting point for your street photography website using the purpose, visitors, and first result you’ve specified.&#x27;,study:&#x27;I would organize the next two weeks into a study plan using the exam topics, daily time, and practice approach you’ve specified.&#x27;}[scenario];
+    return intro+(details.length?&#x27;\n\nDetails carried into this example:\n&#x27;+details.join(&#x27;\n&#x27;):&#x27;&#x27;);
+  }
+  function render() {
+    root.querySelector(&#x27;.pw-app&#x27;).dataset.stage=state.stage;
+    el(&#x27;pw-sidebar&#x27;).hidden=state.stage===&#x27;workshop&#x27;;
+    el(&#x27;pw-sidebar-toggle&#x27;).hidden=state.stage===&#x27;workshop&#x27;;
+    renderSidebar();
+    for(const item of root.querySelectorAll(&#x27;[data-demo-example]&#x27;)){
+      if(item.dataset.demoExample===scenario)item.setAttribute(&#x27;aria-current&#x27;,&#x27;page&#x27;);else item.removeAttribute(&#x27;aria-current&#x27;);
+    }
+    el(&#x27;pw-example&#x27;).value=scenario;
+    el(&#x27;pw-header-sub&#x27;).textContent=examples[scenario].title;
+    [&#x27;chat&#x27;,&#x27;workshop&#x27;,&#x27;sent&#x27;].forEach(stage=&gt;{
+      el(&#x27;pw-&#x27;+stage+&#x27;-view&#x27;).hidden=state.stage!==stage;
+      const step=root.querySelector(&#x27;[data-step=&quot;&#x27;+stage+&#x27;&quot;]&#x27;);step.classList.toggle(&#x27;pw-active&#x27;,state.stage===stage);
+      step.disabled=busy||(stage===&#x27;sent&#x27;&amp;&amp;!state.draft.trim());
+      if(state.stage===stage) step.setAttribute(&#x27;aria-current&#x27;,&#x27;step&#x27;);else step.removeAttribute(&#x27;aria-current&#x27;);
+    });
+    renderContext(el(&#x27;pw-chat-context-content&#x27;));renderContext(el(&#x27;pw-workshop-context-content&#x27;));
+    renderChat();
+    el(&#x27;pw-editor&#x27;).value=state.preview===null?state.draft:state.versions[state.preview].text;
+    renderCards();renderHistory();
+    el(&#x27;pw-final-prompt&#x27;).textContent=state.draft;
+    el(&#x27;pw-response&#x27;).textContent=responseText();
+    el(&#x27;pw-send-route&#x27;).textContent=state.route||&#x27;Prompt sent&#x27;;
+    syncPinnedPanel();
+    icons();
+  }
+  function workshop() {
+    if(returning)return;
+    if(state.chatDraft)flushManual();
+    if(sidebarOpen){sidebarOpen=false;renderSidebar();}
+    const sourceNode=el(state.stage===&#x27;sent&#x27;?&#x27;pw-final-prompt&#x27;:state.chatDraft?&#x27;pw-composer-input&#x27;:&#x27;pw-chat-prompt&#x27;);
+    const sourceStyle=getComputedStyle(sourceNode),app=root.querySelector(&#x27;.pw-app&#x27;);
+    const scene=app.cloneNode(true);
+    scene.querySelector(&#x27;#&#x27;+sourceNode.id).style.visibility=&#x27;hidden&#x27;;
+    for(const node of scene.querySelectorAll(&#x27;[id]&#x27;))node.removeAttribute(&#x27;id&#x27;);
+    const source={rect:sourceNode.getBoundingClientRect(),scene,rootHeight:root.getBoundingClientRect().height,appHeight:app.getBoundingClientRect().height,fontSize:parseFloat(sourceStyle.fontSize),lineHeight:parseFloat(sourceStyle.lineHeight)/parseFloat(sourceStyle.fontSize),paddingTop:parseFloat(sourceStyle.paddingTop),paddingBottom:parseFloat(sourceStyle.paddingBottom)};
+    cancelEffects();state.stage=&#x27;workshop&#x27;;state.chatDraft=false;state.preview=null;notify(&#x27;&#x27;);
+    enterWorkshop(source);
+  }
+  function send(route) {
+    if(returning||!state.draft.trim())return;
+    if(state.stage===&#x27;workshop&#x27;){returnToChat(&#x27;sent&#x27;,route);return;}
+    cancelEffects();flushManual();state.stage=&#x27;sent&#x27;;state.chatDraft=false;state.route=route;state.preview=null;render();
+  }
+  function navigateStep(destination) {
+    if(busy||destination===state.stage)return;
+    if(destination===&#x27;workshop&#x27;){workshop();return;}
+    if(destination===&#x27;sent&#x27;){send(state.stage===&#x27;workshop&#x27;?&#x27;Current prompt sent from workshop&#x27;:&#x27;Current prompt sent from chat&#x27;);return;}
+    if(state.stage===&#x27;workshop&#x27;){returnToChat(&#x27;chat&#x27;);return;}
+    cancelEffects();flushManual();state.stage=&#x27;chat&#x27;;state.chatDraft=true;state.preview=null;sidebarOpen=false;render();
+  }
+  async function returnToChat(destination,route=&#x27;&#x27;){
+    if(returning)return;
+    cancelEffects();flushManual();state.preview=null;fitEditor();
+    const source=el(&#x27;pw-editor&#x27;).getBoundingClientRect(),bounds=root.getBoundingClientRect();
+    const sourceStyle=getComputedStyle(el(&#x27;pw-editor&#x27;));
+    const text=state.draft;
+    state.stage=destination;state.chatDraft=destination===&#x27;chat&#x27;;state.route=route;sidebarOpen=false;
+    if(reducedMotion()){render();setBusy(false);if(state.chatDraft)el(&#x27;pw-composer-input&#x27;).focus({preventScroll:true});return;}
+    const epoch=++effectEpoch;returning=true;setBusy(true);
+    root.classList.add(&#x27;pw-returning&#x27;);if(destination===&#x27;sent&#x27;)root.classList.add(&#x27;pw-response-pending&#x27;);
+    root.dataset.transition=&#x27;return-lift&#x27;;root.style.height=bounds.height+&#x27;px&#x27;;root.style.overflow=&#x27;clip&#x27;;
+    const clone=document.createElement(&#x27;div&#x27;);clone.className=&#x27;pw-flying-prompt&#x27;;clone.textContent=text;clone.setAttribute(&#x27;aria-hidden&#x27;,&#x27;true&#x27;);
+    Object.assign(clone.style,{left:(source.left-bounds.left)+&#x27;px&#x27;,top:(source.top-bounds.top)+&#x27;px&#x27;,width:source.width+&#x27;px&#x27;,height:source.height+&#x27;px&#x27;,fontSize:sourceStyle.fontSize,lineHeight:sourceStyle.lineHeight,padding:sourceStyle.padding,borderWidth:&#x27;0px&#x27;});
+    const layer=document.createElement(&#x27;div&#x27;);layer.className=&#x27;pw-flight-layer&#x27;;layer.setAttribute(&#x27;aria-hidden&#x27;,&#x27;true&#x27;);layer.append(clone);root.append(layer);flight=layer;
+    const departures=[...root.querySelectorAll(&#x27;#pw-workshop-view .pw-history,#pw-workshop-view .pw-suggestions-side,#pw-workshop-view .pw-section-heading,#pw-workshop-view .pw-workshop-top,#pw-workshop-view .pw-workshop-bottom,#pw-notice&#x27;)];
+    await Promise.all([animateElement(clone,[{transform:&#x27;translateY(0)&#x27;},{transform:&#x27;translateY(-8px)&#x27;}],150),...departures.map(node=&gt;animateElement(node,[{opacity:1},{opacity:0,transform:&#x27;translateY(6px)&#x27;}],150))]);
+    if(epoch!==effectEpoch)return;
+    render();setBusy(true);
+    const targetNode=el(destination===&#x27;sent&#x27;?&#x27;pw-final-prompt&#x27;:&#x27;pw-composer-input&#x27;);
+    const target=targetNode.getBoundingClientRect(),targetStyle=getComputedStyle(targetNode);
+    const finalHeight=root.querySelector(&#x27;.pw-demo-bar&#x27;).getBoundingClientRect().height+root.querySelector(&#x27;.pw-app&#x27;).getBoundingClientRect().height;
+    animateElement(root.querySelector(&#x27;.pw-main&#x27;),[{opacity:0,transform:&#x27;translateY(8px)&#x27;},{opacity:1,transform:&#x27;translateY(0)&#x27;}],320);
+    animateElement(el(&#x27;pw-sidebar&#x27;),[{opacity:0,transform:&#x27;translateX(-24px)&#x27;},{opacity:1,transform:&#x27;translateX(0)&#x27;}],350);
+    root.dataset.transition=destination===&#x27;sent&#x27;?&#x27;return-message&#x27;:&#x27;return-draft&#x27;;
+    const mix=(a,b,t)=&gt;a+(b-a)*t;
+    const startFont=parseFloat(sourceStyle.fontSize),endFont=parseFloat(targetStyle.fontSize);
+    const startLine=parseFloat(sourceStyle.lineHeight)/startFont,endLine=parseFloat(targetStyle.lineHeight)/endFont||1.55;
+    const sides=[&#x27;Top&#x27;,&#x27;Right&#x27;,&#x27;Bottom&#x27;,&#x27;Left&#x27;];
+    clone.style.transform=&#x27;none&#x27;;
+    if(!await tween(520,p=&gt;{
+      const t=1-Math.pow(1-p,3);
+      Object.assign(clone.style,{left:mix(source.left-bounds.left,target.left-bounds.left,t)+&#x27;px&#x27;,top:(mix(source.top-bounds.top-8,target.top-bounds.top,t)-Math.sin(p*Math.PI)*12)+&#x27;px&#x27;,width:mix(source.width,target.width,t)+&#x27;px&#x27;,height:mix(source.height,target.height,t)+&#x27;px&#x27;,fontSize:mix(startFont,endFont,t)+&#x27;px&#x27;,lineHeight:String(mix(startLine,endLine,t)),borderRadius:mix(12,destination===&#x27;sent&#x27;?22:8,t)+&#x27;px&#x27;,background:&#x27;var(--pw-raised)&#x27;,boxShadow:&#x27;0 &#x27;+(16*(1-t))+&#x27;px &#x27;+(44*(1-t))+&#x27;px light-dark(rgb(0 0 0 / &#x27;+(.14*(1-t))+&#x27;),rgb(0 0 0 / &#x27;+(.4*(1-t))+&#x27;))&#x27;});
+      for(const side of sides)clone.style[&#x27;padding&#x27;+side]=mix(parseFloat(sourceStyle[&#x27;padding&#x27;+side]),parseFloat(targetStyle[&#x27;padding&#x27;+side]),t)+&#x27;px&#x27;;
+      root.style.height=mix(bounds.height,finalHeight,t)+&#x27;px&#x27;;
+    },epoch))return;
+    root.dataset.transition=&#x27;return-settle&#x27;;
+    await animateElement(clone,[{transform:&#x27;translateY(0)&#x27;},{offset:.5,transform:&#x27;translateY(2px)&#x27;},{transform:&#x27;translateY(0)&#x27;}],100);
+    if(epoch!==effectEpoch)return;
+    layer.remove();flight=null;root.style.height=&#x27;&#x27;;root.style.overflow=&#x27;&#x27;;root.classList.remove(&#x27;pw-returning&#x27;);
+    if(destination===&#x27;sent&#x27;){
+      await pause(160);if(epoch!==effectEpoch)return;
+      root.classList.remove(&#x27;pw-response-pending&#x27;);
+      animateElement(el(&#x27;pw-sent-view&#x27;).querySelector(&#x27;.pw-assistant&#x27;),[{opacity:0,transform:&#x27;translateY(8px)&#x27;},{opacity:1,transform:&#x27;translateY(0)&#x27;}],240);
+    }
+    returning=false;delete root.dataset.transition;setBusy(false);
+    if(destination===&#x27;chat&#x27;)el(&#x27;pw-composer-input&#x27;).focus({preventScroll:true});
+  }
+  function selectExample(key) {
+    sidebarOpen=false;
+    if(state){cancelEffects();flushManual();states[scenario]=state;}
+    scenario=key;state=states[key]||fresh(key);states[key]=state;activeAnswers={};editingAnswer=null;notify(&#x27;&#x27;);render();
+  }
+  el(&#x27;pw-example&#x27;).addEventListener(&#x27;change&#x27;,event=&gt;{selectExample(event.target.value);});
+  function renderSidebar(){
+    root.querySelector(&#x27;.pw-app&#x27;).dataset.sidebarOpen=String(sidebarOpen&amp;&amp;state.stage!==&#x27;workshop&#x27;);
+    el(&#x27;pw-sidebar-shade&#x27;).hidden=!sidebarOpen||state.stage===&#x27;workshop&#x27;;
+    el(&#x27;pw-sidebar-toggle&#x27;).setAttribute(&#x27;aria-expanded&#x27;,String(sidebarOpen));
+    el(&#x27;pw-sidebar-toggle&#x27;).setAttribute(&#x27;aria-label&#x27;,sidebarOpen?&#x27;Close sidebar&#x27;:&#x27;Open sidebar&#x27;);
+  }
+  el(&#x27;pw-sidebar-toggle&#x27;).addEventListener(&#x27;click&#x27;,()=&gt;{sidebarOpen=!sidebarOpen;renderSidebar();if(sidebarOpen)el(&#x27;pw-sidebar-close&#x27;).focus();});
+  const closeSidebar=()=&gt;{sidebarOpen=false;renderSidebar();el(&#x27;pw-sidebar-toggle&#x27;).focus();};
+  el(&#x27;pw-sidebar-close&#x27;).addEventListener(&#x27;click&#x27;,closeSidebar);
+  el(&#x27;pw-sidebar-shade&#x27;).addEventListener(&#x27;click&#x27;,closeSidebar);
+  root.addEventListener(&#x27;keydown&#x27;,event=&gt;{if(event.key===&#x27;Escape&#x27;&amp;&amp;sidebarOpen)closeSidebar();});
+  for(const item of root.querySelectorAll(&#x27;[data-demo-example]&#x27;))item.addEventListener(&#x27;click&#x27;,()=&gt;{selectExample(item.dataset.demoExample);});
+  for(const step of root.querySelectorAll(&#x27;[data-step]&#x27;))step.addEventListener(&#x27;click&#x27;,()=&gt;navigateStep(step.dataset.step));
+  el(&#x27;pw-yes&#x27;).addEventListener(&#x27;click&#x27;,workshop);
+  el(&#x27;pw-no&#x27;).addEventListener(&#x27;click&#x27;,()=&gt;send(&#x27;Sent without workshop&#x27;));
+  el(&#x27;pw-finish&#x27;).addEventListener(&#x27;click&#x27;,()=&gt;send(&#x27;Current prompt sent from workshop&#x27;));
+  el(&#x27;pw-back&#x27;).addEventListener(&#x27;click&#x27;,()=&gt;returnToChat(&#x27;chat&#x27;));
+  el(&#x27;pw-compose-send&#x27;).addEventListener(&#x27;click&#x27;,()=&gt;send(&#x27;Saved draft sent from chat&#x27;));
+  el(&#x27;pw-return-edit&#x27;).addEventListener(&#x27;click&#x27;,workshop);
+  el(&#x27;pw-editor&#x27;).addEventListener(&#x27;input&#x27;,()=&gt;{
+    if(state.preview!==null||busy)return;
+    state.draft=el(&#x27;pw-editor&#x27;).value;
+    root.querySelector(&#x27;[data-step=&quot;sent&quot;]&#x27;).disabled=!state.draft.trim();
+    fitEditor();
+    clearTimeout(pendingSave);
+    notify(&#x27;Editing… changes are grouped into a version when you pause.&#x27;);
+    renderCards();
+    pendingSave=setTimeout(()=&gt;{checkpoint(&#x27;Manual edit&#x27;);renderChat();notify(&#x27;Manual edit saved as a version.&#x27;);},900);
+  });
+  el(&#x27;pw-composer-input&#x27;).addEventListener(&#x27;input&#x27;,()=&gt;{
+    if(!state.chatDraft||busy)return;
+    state.draft=el(&#x27;pw-composer-input&#x27;).value;fitComposer();clearTimeout(pendingSave);
+    root.querySelector(&#x27;[data-step=&quot;sent&quot;]&#x27;).disabled=!state.draft.trim();
+    el(&#x27;pw-compose-send&#x27;).disabled=!state.draft.trim();
+    el(&#x27;pw-no&#x27;).disabled=!state.draft.trim();
+    el(&#x27;pw-composer-note&#x27;).textContent=&#x27;Editing draft…&#x27;;
+    pendingSave=setTimeout(()=&gt;{checkpoint(&#x27;Manual edit&#x27;);renderChat();},900);
+  });
+  el(&#x27;pw-current&#x27;).addEventListener(&#x27;click&#x27;,()=&gt;{state.preview=null;el(&#x27;pw-editor&#x27;).value=state.draft;renderHistory();renderCards();notify(&#x27;Current draft selected.&#x27;);});
+  el(&#x27;pw-compare&#x27;).addEventListener(&#x27;click&#x27;,()=&gt;{if(state.preview===null)flushManual();state.compare=!state.compare;renderHistory();});
+  el(&#x27;pw-restore&#x27;).addEventListener(&#x27;click&#x27;,()=&gt;{
+    if(state.preview===null)return;
+    const index=state.preview;state.draft=state.versions[index].text;
+    state.answers={...state.versions[index].answers};editingAnswer=null;
+    state.versions.push({text:state.draft,label:&#x27;Restored v&#x27;+(index+1),answers:{...state.answers}});state.preview=null;
+    el(&#x27;pw-editor&#x27;).value=state.draft;renderCards();renderHistory();renderChat();notify(&#x27;Restored v&#x27;+(index+1)+&#x27; as a new version. Earlier versions are preserved.&#x27;);
+  });
+  // Preview progress belongs to this page instance; every load starts fresh.
+  selectExample(&#x27;portfolio&#x27;);
+  window.addEventListener(&#x27;prompt-workshop:viewport&#x27;,event=&gt;{previewViewport=event.detail;syncPinnedPanel();});
+  window.addEventListener(&#x27;resize&#x27;,syncPinnedPanel);
+  new ResizeObserver(syncPinnedPanel).observe(root.querySelector(&#x27;.pw-editor-side&#x27;));
+  new ResizeObserver(fitEditor).observe(root.querySelector(&#x27;.pw-editor-side&#x27;));
+  let composerWidth=-1;
+  new ResizeObserver(entries=&gt;{const width=entries[0].contentRect.width;if(width!==composerWidth){composerWidth=width;fitComposer();}}).observe(root.querySelector(&#x27;.pw-composer&#x27;));
+  if(globalThis.Tweak) {
+    const design={editorShare:54,spacing:24};
+    const applyDesign=()=&gt;{root.style.setProperty(&#x27;--pw-edit-width&#x27;,String(design.editorShare/(100-design.editorShare))+&#x27;fr&#x27;);root.style.setProperty(&#x27;--pw-gap&#x27;,design.spacing+&#x27;px&#x27;);};
+    const tweak=new Tweak({container:root.querySelector(&#x27;.pw-editor-side&#x27;),onChange:applyDesign});
+    tweak.addSlider(design,&#x27;editorShare&#x27;,{label:&#x27;Prompt column width&#x27;,min:45,max:65,unit:&#x27;%&#x27;});
+    tweak.addSlider(design,&#x27;spacing&#x27;,{label:&#x27;Column spacing&#x27;,min:12,max:36,unit:&#x27;px&#x27;});
+  }
+})();
+&lt;/script&gt;
+
+&lt;script src=&quot;https://unpkg.com/@floating-ui/core@1.7.3/dist/floating-ui.core.umd.min.js&quot;&gt;&lt;/script&gt;
+&lt;script src=&quot;https://unpkg.com/@floating-ui/dom@1.7.4/dist/floating-ui.dom.umd.min.js&quot;&gt;&lt;/script&gt;
+&lt;script&gt;
+(() =&gt; {
+  if (window.FloatingUIDOM == null) {
+    return;
+  }
+  const { autoUpdate, computePosition, flip, offset, shift, size } =
+    window.FloatingUIDOM;
+  const tooltipPlacements = new Set([&quot;top&quot;, &quot;right&quot;, &quot;bottom&quot;, &quot;left&quot;]);
+  const tooltipId = `codex-visualization-tooltip-${
+    window.crypto?.randomUUID?.() ?? Date.now().toString(36)
+  }`;
+  const tooltipGap = 5;
+  const hoverDelay = 700;
+  const skipDelay = 300;
+  let activeTrigger = null;
+  let pendingTrigger = null;
+  let tooltip = null;
+  let openTimeout = null;
+  let autoUpdateCleanup = null;
+  let positionRequest = 0;
+  let skipDelayUntil = 0;
+  let lastPointerWasTouch = false;
+  let pinnedByTouch = false;
+
+  const getTrigger = (event) =&gt; {
+    for (const target of event.composedPath()) {
+      if (target?.nodeType === Node.ELEMENT_NODE) {
+        const trigger = target.closest(&quot;[data-tooltip]&quot;);
+        if (trigger) return trigger;
+      }
+    }
+    return null;
+  };
+  const containsTarget = (trigger, target) =&gt;
+    target?.nodeType != null &amp;&amp; trigger.contains(target);
+  const getContent = (trigger) =&gt;
+    trigger.getAttribute(&quot;data-tooltip&quot;)?.trim() ?? &quot;&quot;;
+  const getPlacement = (trigger) =&gt; {
+    const placement = trigger.getAttribute(&quot;data-tooltip-placement&quot;);
+    return tooltipPlacements.has(placement) ? placement : &quot;top&quot;;
+  };
+  const getTooltip = () =&gt; {
+    if (tooltip == null) {
+      tooltip = document.createElement(&quot;div&quot;);
+      tooltip.id = tooltipId;
+      tooltip.className = &quot;tooltip&quot;;
+      tooltip.setAttribute(&quot;role&quot;, &quot;tooltip&quot;);
+    }
+    return tooltip;
+  };
+  const setDescribedBy = (trigger, described) =&gt; {
+    const ids = new Set(
+      (trigger.getAttribute(&quot;aria-describedby&quot;) ?? &quot;&quot;)
+        .split(/\s+/)
+        .filter(Boolean),
+    );
+    if (described) {
+      ids.add(tooltipId);
+    } else {
+      ids.delete(tooltipId);
+    }
+    if (ids.size === 0) {
+      trigger.removeAttribute(&quot;aria-describedby&quot;);
+    } else {
+      trigger.setAttribute(&quot;aria-describedby&quot;, [...ids].join(&quot; &quot;));
+    }
+  };
+  const clearOpenTimeout = () =&gt; {
+    if (openTimeout != null) {
+      window.clearTimeout(openTimeout);
+      openTimeout = null;
+    }
+    pendingTrigger = null;
+  };
+  const closeTooltip = (activateSkipDelay = true) =&gt; {
+    clearOpenTimeout();
+    pinnedByTouch = false;
+    positionRequest += 1;
+    autoUpdateCleanup?.();
+    autoUpdateCleanup = null;
+    if (activeTrigger == null) {
+      return;
+    }
+    setDescribedBy(activeTrigger, false);
+    activeTrigger = null;
+    tooltip?.remove();
+    if (activateSkipDelay) {
+      skipDelayUntil = Date.now() + skipDelay;
+    }
+  };
+  const updatePosition = (trigger, floating) =&gt; {
+    const request = ++positionRequest;
+    void computePosition(trigger, floating, {
+      middleware: [
+        offset(tooltipGap),
+        flip({ padding: tooltipGap }),
+        shift({ padding: tooltipGap }),
+        size({
+          padding: tooltipGap,
+          apply({ availableHeight, availableWidth, elements }) {
+            elements.floating.style.setProperty(
+              &quot;--tooltip-available-width&quot;,
+              `${Math.max(0, availableWidth)}px`,
+            );
+            elements.floating.style.setProperty(
+              &quot;--tooltip-available-height&quot;,
+              `${Math.max(0, availableHeight)}px`,
+            );
+          },
+        }),
+      ],
+      placement: getPlacement(trigger),
+      strategy: &quot;fixed&quot;,
+    })
+      .then(({ x, y }) =&gt; {
+        if (activeTrigger !== trigger || request !== positionRequest) {
+          return;
+        }
+        const scale = window.devicePixelRatio || 1;
+        floating.style.transform = `translate(${Math.round(x * scale) / scale}px, ${Math.round(y * scale) / scale}px)`;
+        floating.style.visibility = &quot;visible&quot;;
+      })
+      .catch(() =&gt; {
+        if (activeTrigger === trigger &amp;&amp; request === positionRequest) {
+          closeTooltip(false);
+        }
+      });
+  };
+  const openTooltip = (trigger) =&gt; {
+    const content = getContent(trigger);
+    if (!trigger.isConnected || content.length === 0) {
+      return;
+    }
+    clearOpenTimeout();
+    if (activeTrigger === trigger) {
+      return;
+    }
+    closeTooltip();
+    const floating = getTooltip();
+    floating.textContent = content;
+    floating.style.visibility = &quot;hidden&quot;;
+    floating.style.transform = &quot;translate(0, 0)&quot;;
+    document.body.appendChild(floating);
+    activeTrigger = trigger;
+    setDescribedBy(trigger, true);
+    autoUpdateCleanup = autoUpdate(trigger, floating, () =&gt; {
+      updatePosition(trigger, floating);
+    });
+  };
+  const requestOpen = (trigger, immediate = false) =&gt; {
+    if (
+      getContent(trigger).length === 0 ||
+      activeTrigger === trigger ||
+      pendingTrigger === trigger
+    ) {
+      return;
+    }
+    clearOpenTimeout();
+    pendingTrigger = trigger;
+    const delay =
+      immediate || activeTrigger != null || Date.now() &lt; skipDelayUntil
+        ? 0
+        : hoverDelay;
+    if (delay === 0) {
+      openTooltip(trigger);
+      return;
+    }
+    openTimeout = window.setTimeout(() =&gt; {
+      openTimeout = null;
+      pendingTrigger = null;
+      openTooltip(trigger);
+    }, delay);
+  };
+  const handlePointerOpen = (event) =&gt; {
+    if (event.pointerType === &quot;touch&quot;) {
+      return;
+    }
+    const trigger = getTrigger(event);
+    if (trigger == null || containsTarget(trigger, event.relatedTarget)) {
+      return;
+    }
+    requestOpen(trigger);
+  };
+  const handlePointer = (event) =&gt; {
+    lastPointerWasTouch =
+      event.type === &quot;pointerdown&quot; &amp;&amp; event.pointerType === &quot;touch&quot;;
+  };
+  const handleTouchClick = (event) =&gt; {
+    const isTouch = event.pointerType === &quot;touch&quot; || lastPointerWasTouch;
+    lastPointerWasTouch = false;
+    if (!isTouch || event.detail === 0) {
+      return;
+    }
+    const trigger = getTrigger(event);
+    if (
+      trigger == null ||
+      !trigger.isConnected ||
+      getContent(trigger).length === 0 ||
+      (pinnedByTouch &amp;&amp; activeTrigger === trigger)
+    ) {
+      if (pinnedByTouch) {
+        closeTooltip();
+      }
+      return;
+    }
+    openTooltip(trigger);
+    pinnedByTouch = activeTrigger === trigger;
+    window.setTimeout(() =&gt; {
+      if (activeTrigger === trigger &amp;&amp; !trigger.isConnected) {
+        closeTooltip(false);
+      }
+    }, 0);
+  };
+  const handleLeave = (event) =&gt; {
+    if (pinnedByTouch) {
+      return;
+    }
+    const trigger = getTrigger(event);
+    if (trigger == null || containsTarget(trigger, event.relatedTarget)) {
+      return;
+    }
+    if (activeTrigger === trigger || pendingTrigger === trigger) {
+      closeTooltip();
+    }
+  };
+  const handleFocusIn = (event) =&gt; {
+    const trigger = getTrigger(event);
+    if (trigger?.matches(&quot;:focus-visible&quot;)) {
+      requestOpen(trigger, true);
+    }
+  };
+  const handleKeyDown = (event) =&gt; {
+    if (event.key === &quot;Escape&quot;) {
+      closeTooltip();
+    }
+  };
+  const handleContextMenu = (event) =&gt; {
+    lastPointerWasTouch = false;
+    const trigger = getTrigger(event);
+    if (activeTrigger === trigger || pendingTrigger === trigger) {
+      closeTooltip();
+    }
+  };
+  const handlers = {
+    pointerover: handlePointerOpen,
+    pointerdown: handlePointer,
+    pointercancel: handlePointer,
+    click: handleTouchClick,
+    pointerout: handleLeave,
+    focusin: handleFocusIn,
+    focusout: handleLeave,
+    keydown: handleKeyDown,
+    contextmenu: handleContextMenu,
+  };
+  const roots = new Map();
+  const handledEvents = new WeakSet();
+  const handleEvent = (event) =&gt; {
+    if (handledEvents.has(event)) return;
+    handledEvents.add(event);
+    handlers[event.type](event);
+  };
+  const discoverRoots = (node) =&gt; {
+    if (node.shadowRoot) listen(node.shadowRoot);
+    for (const element of node.querySelectorAll(&quot;*&quot;)) {
+      if (element.shadowRoot) listen(element.shadowRoot);
+    }
+  };
+  const listen = (root) =&gt; {
+    if (roots.has(root)) return;
+    for (const type of Object.keys(handlers)) root.addEventListener(type, handleEvent);
+    const observer = new window.MutationObserver((records) =&gt; {
+      for (const { addedNodes } of records) {
+        for (const node of addedNodes) {
+          if (node.nodeType === Node.ELEMENT_NODE) discoverRoots(node);
+        }
+      }
+      for (const [root, cleanup] of roots) {
+        if (root.host &amp;&amp; !root.host.isConnected) {
+          cleanup();
+          roots.delete(root);
+        }
+      }
+      if (activeTrigger &amp;&amp; !activeTrigger.isConnected) closeTooltip(false);
+    });
+    observer.observe(root, { childList: true, subtree: true });
+    roots.set(root, () =&gt; {
+      observer.disconnect();
+      for (const type of Object.keys(handlers)) root.removeEventListener(type, handleEvent);
+    });
+    discoverRoots(root);
+  };
+  const destroy = () =&gt; {
+    closeTooltip(false);
+    lastPointerWasTouch = false;
+    for (const cleanup of roots.values()) cleanup();
+    roots.clear();
+    tooltip = null;
+  };
+
+  // Events between children of one shadow root never reach the document.
+  listen(document);
+  window.addEventListener(&quot;pagehide&quot;, destroy, { once: true });
+})();
+&lt;/script&gt;
+&lt;script id=&quot;codex-visualization-tabs&quot;&gt;
+(() =&gt; {
+  const selector = &#x27;.nav[role=&quot;tablist&quot;] [role=&quot;tab&quot;]&#x27;;
+  const disabled = &#x27;:disabled,[aria-disabled=&quot;true&quot;]&#x27;;
+  const selectTab = (selected) =&gt; {
+    const panelId = selected.getAttribute(&quot;aria-controls&quot;);
+    for (const tab of selected.closest(&#x27;[role=&quot;tablist&quot;]&#x27;).querySelectorAll(&#x27;[role=&quot;tab&quot;]&#x27;)) {
+      const active = tab === selected;
+      tab.classList.toggle(&quot;active&quot;, active);
+      tab.setAttribute(&quot;aria-selected&quot;, String(active));
+      const id = tab.getAttribute(&quot;aria-controls&quot;);
+      const panel = id &amp;&amp; document.getElementById(id);
+      if (panel != null) {
+        panel.hidden = id !== panelId;
+        if (!panel.hidden &amp;&amp; selected.id) {
+          panel.setAttribute(&quot;aria-labelledby&quot;, selected.id);
+        }
+      }
+    }
+  };
+  const interact = (event) =&gt; {
+    const tab = event.target?.closest?.(selector);
+    if (event.defaultPrevented || tab == null || tab.matches(disabled)) {
+      return;
+    }
+    if (event.type === &quot;click&quot;) {
+      selectTab(tab);
+      return;
+    }
+    const tabs = Array.from(
+      tab.closest(&#x27;[role=&quot;tablist&quot;]&#x27;).querySelectorAll(&#x27;[role=&quot;tab&quot;]&#x27;),
+    ).filter((candidate) =&gt; !candidate.matches(disabled));
+    const current = tabs.indexOf(tab);
+    let next;
+    if (event.key === &quot;ArrowRight&quot; || event.key === &quot;ArrowDown&quot;) {
+      next = (current + 1) % tabs.length;
+    } else if (event.key === &quot;ArrowLeft&quot; || event.key === &quot;ArrowUp&quot;) {
+      next = (current + tabs.length - 1) % tabs.length;
+    } else if (event.key === &quot;Home&quot;) {
+      next = 0;
+    } else if (event.key === &quot;End&quot;) {
+      next = tabs.length - 1;
+    } else {
+      return;
+    }
+    event.preventDefault();
+    tabs[next].focus();
+    selectTab(tabs[next]);
+  };
+
+  for (const list of document.querySelectorAll(&#x27;.nav[role=&quot;tablist&quot;]&#x27;)) {
+    const selected =
+      list.querySelector(&#x27;[role=&quot;tab&quot;][aria-selected=&quot;true&quot;]&#x27;) ??
+      list.querySelector(&#x27;[role=&quot;tab&quot;].active&#x27;) ??
+      list.querySelector(&#x27;[role=&quot;tab&quot;]&#x27;);
+    if (selected != null) {
+      selectTab(selected);
+    }
+  }
+  document.addEventListener(&quot;click&quot;, interact);
+  document.addEventListener(&quot;keydown&quot;, interact);
+  window.addEventListener(&quot;pagehide&quot;, () =&gt; {
+    document.removeEventListener(&quot;click&quot;, interact);
+    document.removeEventListener(&quot;keydown&quot;, interact);
+  }, { once: true });
+})();
+&lt;/script&gt;
+&lt;script id=&quot;codex-visualization-carousel&quot;&gt;
+  (() =&gt; {
+    for (const root of document.querySelectorAll(&quot;.viz-carousel&quot;)) {
+      const panels = Array.from(
+        root.querySelectorAll(&quot;:scope &gt; [data-variant]&quot;),
+      );
+      if (panels.length === 0) {
+        continue;
+      }
+      root.setAttribute(&quot;role&quot;, &quot;group&quot;);
+      panels.forEach((panel, index) =&gt; {
+        panel.hidden = index !== 0;
+        panel.setAttribute(&quot;role&quot;, &quot;group&quot;);
+        if (!panel.hasAttribute(&quot;aria-label&quot;)) {
+          panel.setAttribute(&quot;aria-label&quot;, panel.dataset.variant);
+        }
+      });
+      root.dataset.activeVariant = panels[0].dataset.variant;
+      if (panels.length === 1) {
+        continue;
+      }
+
+      const controls = document.createElement(&quot;div&quot;);
+      controls.className = &quot;viz-carousel-controls&quot;;
+      // Portable copy of the settings dropdown&#x27;s legacy glyph; no 14px icon-package preset matches it.
+      // https://github.com/openai/openai/blob/master/codex/codex-apps/webview/src/icons/chevron.svg
+      controls.innerHTML = `
+      &lt;button type=&quot;button&quot; class=&quot;viz-carousel-previous cursor-interaction&quot;&gt;&lt;i data-lucide=&quot;chevron-left&quot; aria-hidden=&quot;true&quot;&gt;&lt;/i&gt;&lt;/button&gt;
+      &lt;details class=&quot;viz-carousel-picker&quot;&gt;
+        &lt;summary class=&quot;cursor-interaction&quot;&gt;
+          &lt;span class=&quot;viz-carousel-count tabular-nums&quot;&gt;&lt;/span&gt;
+          &lt;span class=&quot;viz-carousel-name&quot;&gt;&lt;/span&gt;
+          &lt;svg class=&quot;viz-carousel-caret&quot; width=&quot;14&quot; height=&quot;14&quot; viewBox=&quot;0 0 20 21&quot; fill=&quot;none&quot; aria-hidden=&quot;true&quot; focusable=&quot;false&quot;&gt;
+            &lt;path d=&quot;M15.2793 7.71101C15.539 7.45131 15.961 7.45131 16.2207 7.71101C16.4804 7.97071 16.4804 8.39272 16.2207 8.65242L10.4707 14.4024C10.211 14.6621 9.78902 14.6621 9.52932 14.4024L3.77932 8.65242L3.69436 8.54792C3.52385 8.28979 3.55205 7.93828 3.77932 7.71101C4.00659 7.48374 4.3581 7.45554 4.61623 7.62605L4.72073 7.71101L10 12.9903L15.2793 7.71101Z&quot; fill=&quot;currentColor&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;0.6&quot; /&gt;
+          &lt;/svg&gt;
+        &lt;/summary&gt;
+        &lt;div class=&quot;viz-carousel-options&quot;&gt;&lt;/div&gt;
+      &lt;/details&gt;
+      &lt;button type=&quot;button&quot; class=&quot;viz-carousel-next cursor-interaction&quot;&gt;&lt;i data-lucide=&quot;chevron-right&quot; aria-hidden=&quot;true&quot;&gt;&lt;/i&gt;&lt;/button&gt;`;
+      const previous = controls.querySelector(&quot;.viz-carousel-previous&quot;);
+      const next = controls.querySelector(&quot;.viz-carousel-next&quot;);
+      const picker = controls.querySelector(&quot;.viz-carousel-picker&quot;);
+      const summary = picker.querySelector(&quot;summary&quot;);
+      const count = controls.querySelector(&quot;.viz-carousel-count&quot;);
+      const name = controls.querySelector(&quot;.viz-carousel-name&quot;);
+      const options = controls.querySelector(&quot;.viz-carousel-options&quot;);
+      const status = document.createElement(&quot;span&quot;);
+      status.className = &quot;sr-only&quot;;
+      status.setAttribute(&quot;role&quot;, &quot;status&quot;);
+      status.setAttribute(&quot;aria-live&quot;, &quot;polite&quot;);
+      status.setAttribute(&quot;aria-atomic&quot;, &quot;true&quot;);
+      previous.setAttribute(
+        &quot;aria-label&quot;,
+        root.dataset.previousLabel ?? &quot;Previous variant&quot;,
+      );
+      next.setAttribute(&quot;aria-label&quot;, root.dataset.nextLabel ?? &quot;Next variant&quot;);
+
+      let active = 0;
+      let mousePointerId = null;
+      let summaryPointerHandled = false;
+      summary.addEventListener(&quot;pointerdown&quot;, (event) =&gt; {
+        summaryPointerHandled =
+          event.pointerType === &quot;mouse&quot; &amp;&amp; event.button === 0 &amp;&amp; !event.ctrlKey;
+        if (!summaryPointerHandled) {
+          return;
+        }
+        event.preventDefault();
+        summary.focus({ preventScroll: true });
+        picker.open = !picker.open;
+        mousePointerId = picker.open ? event.pointerId : null;
+      });
+      summary.addEventListener(&quot;click&quot;, (event) =&gt; {
+        if (summaryPointerHandled &amp;&amp; event.detail &gt; 0) {
+          event.preventDefault();
+        }
+      });
+      const choices = panels.map((panel, index) =&gt; {
+        const choice = document.createElement(&quot;button&quot;);
+        choice.type = &quot;button&quot;;
+        choice.className = &quot;cursor-interaction&quot;;
+        choice.textContent = panel.dataset.variant;
+        choice.addEventListener(&quot;click&quot;, () =&gt; {
+          select(index);
+          summary.focus();
+        });
+        choice.addEventListener(&quot;pointerup&quot;, (event) =&gt; {
+          if (
+            picker.open &amp;&amp;
+            event.pointerType === &quot;mouse&quot; &amp;&amp;
+            event.button === 0 &amp;&amp;
+            event.pointerId === mousePointerId
+          ) {
+            choice.click();
+          }
+        });
+        options.appendChild(choice);
+        return choice;
+      });
+      const select = (index) =&gt; {
+        const changed = active !== index;
+        active = index;
+        panels.forEach((panel, position) =&gt; {
+          panel.hidden = position !== active;
+          choices[position].setAttribute(
+            &quot;aria-current&quot;,
+            String(position === active),
+          );
+        });
+        root.dataset.activeVariant = panels[active].dataset.variant;
+        count.textContent = `${active + 1} / ${panels.length}`;
+        name.textContent = panels[active].dataset.variant;
+        picker.open = false;
+        mousePointerId = null;
+        if (changed) {
+          status.textContent = `${count.textContent}: ${name.textContent}`;
+        }
+      };
+      previous.addEventListener(&quot;click&quot;, () =&gt;
+        select((active + panels.length - 1) % panels.length),
+      );
+      next.addEventListener(&quot;click&quot;, () =&gt;
+        select((active + 1) % panels.length),
+      );
+      picker.addEventListener(&quot;keydown&quot;, (event) =&gt; {
+        if (event.key === &quot;Escape&quot; &amp;&amp; picker.open) {
+          event.preventDefault();
+          picker.open = false;
+          mousePointerId = null;
+          summary.focus();
+          return;
+        }
+        if (event.altKey || event.ctrlKey || event.metaKey) {
+          return;
+        }
+        const index = choices.indexOf(document.activeElement);
+        let nextIndex;
+        if (event.key === &quot;ArrowDown&quot;) {
+          nextIndex = index &lt; 0 ? active : (index + 1) % choices.length;
+        } else if (event.key === &quot;ArrowUp&quot;) {
+          nextIndex = index &lt; 0 ? active : (index + choices.length - 1) % choices.length;
+        } else if (picker.open &amp;&amp; event.key === &quot;Home&quot;) {
+          nextIndex = 0;
+        } else if (picker.open &amp;&amp; event.key === &quot;End&quot;) {
+          nextIndex = choices.length - 1;
+        } else {
+          return;
+        }
+        event.preventDefault();
+        picker.open = true;
+        choices[nextIndex].focus();
+      });
+      picker.addEventListener(&quot;focusout&quot;, (event) =&gt; {
+        if (!picker.contains(event.relatedTarget)) {
+          picker.open = false;
+          mousePointerId = null;
+        }
+      });
+      const dismiss = (event) =&gt; {
+        if (!summary.contains(event.target)) {
+          mousePointerId = null;
+        }
+        if (!picker.contains(event.target)) {
+          picker.open = false;
+        }
+      };
+      const endPointerSelection = () =&gt; {
+        mousePointerId = null;
+      };
+      const sizePicker = () =&gt; {
+        root.style.setProperty(
+          &quot;--viz-carousel-picker-height&quot;,
+          `${picker.open ? options.offsetHeight : 0}px`,
+        );
+      };
+      picker.addEventListener(&quot;toggle&quot;, sizePicker);
+      window.addEventListener(&quot;resize&quot;, sizePicker);
+      document.addEventListener(&quot;pointerdown&quot;, dismiss);
+      document.addEventListener(&quot;pointerup&quot;, endPointerSelection);
+      document.addEventListener(&quot;pointercancel&quot;, endPointerSelection);
+      window.addEventListener(&quot;blur&quot;, endPointerSelection);
+      window.addEventListener(
+        &quot;pagehide&quot;,
+        () =&gt; {
+          document.removeEventListener(&quot;pointerdown&quot;, dismiss);
+          document.removeEventListener(&quot;pointerup&quot;, endPointerSelection);
+          document.removeEventListener(&quot;pointercancel&quot;, endPointerSelection);
+          window.removeEventListener(&quot;blur&quot;, endPointerSelection);
+          window.removeEventListener(&quot;resize&quot;, sizePicker);
+        },
+        { once: true },
+      );
+      root.append(controls, status);
+      select(0);
+    }
+  })();
+&lt;/script&gt;
+&lt;script id=&quot;codex-visualization-lucide&quot; async src=&quot;https://unpkg.com/lucide@1.17.0/dist/umd/lucide.js&quot;&gt;&lt;/script&gt;
+&lt;script&gt;
+(() =&gt; {
+  const initialize = () =&gt; {
+    globalThis.lucide?.createIcons({ attrs: { width: 16, height: 16 } });
+  };
+  if (globalThis.lucide != null) {
+    initialize();
+    return;
+  }
+  document
+    .getElementById(&quot;codex-visualization-lucide&quot;)
+    ?.addEventListener(&quot;load&quot;, initialize, { once: true });
+})();
+&lt;/script&gt;
+
+&lt;/body&gt;
+&lt;/html&gt;
+"></iframe>
+<script>(() => {
+  const frame = document.getElementById("codex-visualization");
+  if (!(frame instanceof HTMLIFrameElement)) {
+    return;
+  }
+  let viewportHeight = globalThis.innerHeight;
+  const storageKey = `codex:visualization-widget-state-v2:${JSON.stringify([
+    globalThis.location.pathname,
+    globalThis.location.search,
+  ])}`;
+  // Remove only this preview's legacy entry; never persist new progress.
+  try {
+    globalThis.localStorage.removeItem(storageKey);
+    globalThis.localStorage.removeItem(`${storageKey}:probe`);
+  } catch {
+    // The preview also works when browser storage is unavailable.
+  }
+  const initialGlobals = {
+    widgetState: null,
+    statePersistence: "none",
+  };
+
+  const channel = new MessageChannel();
+  let viewportFrame = null;
+  const sendViewport = () => {
+    viewportFrame = null;
+    channel.port1.postMessage({
+      type: "preview-viewport",
+      top: -frame.getBoundingClientRect().top,
+      height: globalThis.innerHeight,
+    });
+  };
+  const scheduleViewport = () => {
+    if (viewportFrame == null) viewportFrame = requestAnimationFrame(sendViewport);
+  };
+  globalThis.addEventListener("scroll", scheduleViewport, { passive: true });
+  channel.port1.addEventListener("message", (event) => {
+    const data = event.data;
+    if (typeof data !== "object" || data == null) {
+      return;
+    }
+    if (data.type === "widget-state-write") {
+      if (!Number.isSafeInteger(data.id) || data.id <= 0) {
+        return;
+      }
+      channel.port1.postMessage({
+        type: "widget-state-result",
+        id: data.id,
+        ok: false,
+      });
+      return;
+    }
+    if (data.type === "height") {
+      const height = data.height;
+      if (
+        typeof height === "number" &&
+        Number.isFinite(height) &&
+        height >= 0 &&
+        height <= 10_000
+      ) {
+        frame.style.height = Math.ceil(height) + "px";
+        scheduleViewport();
+      }
+      return;
+    }
+    if (data.type === "scroll-to") {
+      const top = data.top;
+      if (
+        typeof top === "number" &&
+        Number.isFinite(top) &&
+        top >= 0 &&
+        globalThis.navigator.userActivation?.isActive === true
+      ) {
+        globalThis.scrollTo({
+          top: Math.ceil(
+            globalThis.scrollY + frame.getBoundingClientRect().top + top,
+          ),
+        });
+      }
+      return;
+    }
+    if (data.type === "open-external") {
+      const rawHref = data.href;
+      if (typeof rawHref !== "string") {
+        return;
+      }
+      let href;
+      try {
+        const url = new URL(rawHref, document.baseURI);
+        if (url.protocol !== "https:") {
+          return;
+        }
+        href = url.href;
+      } catch {
+        return;
+      }
+      if (globalThis.navigator.userActivation?.isActive === true) {
+        const anchor = document.createElement("a");
+        anchor.href = href;
+        anchor.rel = "noopener noreferrer";
+        anchor.target = "_blank";
+        document.body.appendChild(anchor);
+        anchor.click();
+        anchor.remove();
+      }
+      return;
+    }
+    if (data.type === "follow-up") {
+      const prompt = data.prompt;
+      if (
+        typeof prompt !== "string" ||
+        globalThis.navigator.userActivation?.isActive !== true
+      ) {
+        return;
+      }
+      const title = data.title;
+      globalThis.prompt(typeof title === "string" ? title : prompt, prompt);
+    }
+  });
+  channel.port1.start();
+  const srcdoc = frame.dataset.srcdoc;
+  if (srcdoc == null) {
+    return;
+  }
+  globalThis.addEventListener("resize", () => {
+    const height = Number.parseFloat(frame.style.height);
+    if (!Number.isFinite(height) || height <= viewportHeight) {
+      frame.style.removeProperty("height");
+    }
+    viewportHeight = globalThis.innerHeight;
+    channel.port1.postMessage({ type: "measure" });
+    scheduleViewport();
+  });
+  frame.addEventListener(
+    "load",
+    () => {
+      frame.contentWindow?.postMessage(
+        { type: "codex-visualization-initialize" },
+        "*",
+        [channel.port2],
+      );
+      scheduleViewport();
+    },
+    { once: true },
+  );
+  // Match the trusted bootstrap element, not the same text in an authored title.
+  frame.srcdoc = srcdoc.replace(
+    '<script type="application/json" id="codex-visualization-widget-state">__CODEX_VISUALIZATION_WIDGET_STATE__<\/script>',
+    () =>
+      '<script type="application/json" id="codex-visualization-widget-state">' +
+      JSON.stringify(initialGlobals).replaceAll("<", "\\u003c") +
+      "<\/script>",
+  );
+  delete frame.dataset.srcdoc;
+})();
+</script>
+</body>
+</html>

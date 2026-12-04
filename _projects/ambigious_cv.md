@@ -11,3 +11,8 @@ related_publications: false
 ---
 
 Currently working under Dr. Danna Gurari in the [Image and Video Computing (IVC)](https://dannagurari.colorado.edu/research-group/) group on resolving "focus ambiguity" visual question answering.
+
+Focus ambiguity happens when the subject of your question could refer to multiple entities.
+
+For example, asking "What the dog doing?" in front of a dog park if focus ambiguous since you could be refering to any of the dogs there.
+
