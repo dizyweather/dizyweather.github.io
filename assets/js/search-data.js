@@ -402,9 +402,9 @@ ninja.data = [{
             },},{id: "news-a-simple-inline-announcement-with-markdown-emoji-sparkles-smile",
           title: 'A simple inline announcement with Markdown emoji! :sparkles: :smile:',
           description: "",
-          section: "News",},{id: "projects-ai-engineering-llm-pipeline-foundations",
-          title: 'AI Engineering: LLM Pipeline Foundations',
-          description: "Hands-on foundations in transformer architecture, model evaluation, large-scale data processing, and distributed training.",
+          section: "News",},{id: "projects-llm-powered-robot-navigation",
+          title: 'LLM-Powered Robot Navigation',
+          description: "Josh Haskins and Daniel Zhu · CU Boulder · Fall 2026",
           section: "Projects",handler: () => {
               window.location.href = "/projects/ai-engineering/";
             },},{id: "projects-visual-question-and-answering-ambiguity-resolution",
