@@ -2,13 +2,15 @@
   <a href="{% if project.redirect %}{{ project.redirect }}{% else %}{{ project.url | relative_url }}{% endif %}">
     <div class="card h-100 hoverable">
       {% if project.img %}
+        {% assign thumbnail_alt = project.img_alt | default: 'project thumbnail' %}
         {%
           include figure.liquid
           loading="eager"
           path=project.img
+          reduced_motion_path=project.img_static
           avoid_scaling=project.avoid_scaling
           sizes = "250px"
-          alt="project thumbnail"
+          alt=thumbnail_alt
           class="card-img-top"
         %}
       {% endif %}

@@ -1,163 +1,152 @@
 ---
 layout: page
-title: "AI Engineering: LLM Pipeline Foundations"
-description: "Hands-on foundations in transformer architecture, model evaluation, large-scale data processing, and distributed training."
-card_meta: "Fall 2026 · Graduate coursework"
-card_description: "Exploring transformer architecture, evaluation, data processing, and distributed training."
-img: assets/img/ai-engineering/pipeline-foundations-card.svg
+title: LLM-Powered Robot Navigation
+description: "Josh Haskins and Daniel Zhu · CU Boulder · Fall 2026"
+card_meta: "Fall 2026 · AI Engineering"
+card_description: "Can a language model beat our Sentry robot’s decision tree in a 3v3 match?"
+img: assets/img/ai-engineering/sentry-replay.gif
+img_static: assets/img/ai-engineering/sentry-repair.png
+img_alt: "A 3v3 simulation showing the red Sentry’s route between the capture point and its repair zone."
+avoid_scaling: true
 importance: 2
 category: work
 permalink: /projects/ai-engineering/
 related_publications: false
 _styles: |
-  .ai-project-summary {
-    padding: 1.25rem;
-    margin: 1.5rem 0 2rem;
-    border: 1px solid var(--global-divider-color);
-    border-radius: .5rem;
+  .sentry h2 { margin: 2.25rem 0 .85rem; }
+  .sentry .techniques { margin: 1.5rem 0; padding: 1rem 0; border-block: 1px solid var(--global-divider-color); }
+  .sentry .techniques h2 { margin: 0 0 .65rem; font-size: .85rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; }
+  .sentry .techniques ul { display: grid; grid-template-columns: repeat(3, 1fr); gap: .75rem 1.5rem; list-style: none; padding: 0; margin: 0; }
+  .sentry .techniques li { font-size: .9rem; }
+  .sentry .techniques a { display: block; width: fit-content; font-size: 1.05rem; font-weight: 600; }
+  .sentry table { width: 100%; font-variant-numeric: tabular-nums; margin: 1.25rem 0; }
+  .sentry th, .sentry td { padding: .6rem .4rem; border-bottom: 1px solid var(--global-divider-color); }
+  .sentry th:not(:first-child), .sentry td:not(:first-child) { white-space: nowrap; }
+  .sentry thead { background: var(--global-code-bg-color); }
+  .sentry .poster { border: 1px solid var(--global-divider-color); cursor: zoom-in; }
+  .sentry .prompt-order, .sentry .agreement { display: grid; gap: .6rem 1rem; align-items: center; margin: 1.25rem 0; font-size: .95rem; }
+  .sentry .prompt-order { grid-template-columns: auto 1fr; }
+  .sentry .prompt-order div { display: flex; gap: .3rem; }
+  .sentry .prompt-order span { flex: 1; padding: .65rem .15rem; text-align: center; border-radius: .25rem; background: var(--global-code-bg-color); border: 1px solid var(--global-divider-color); }
+  .sentry .prompt-order .cached { background: var(--global-tip-block-bg); color: var(--global-tip-block-text); border-color: var(--global-tip-block); }
+  .sentry .agreement { grid-template-columns: auto 1fr auto; font-variant-numeric: tabular-nums; }
+  .sentry .agreement div { background: var(--global-divider-color); }
+  .sentry .agreement span { display: block; height: .65rem; background: var(--global-theme-color); }
+  @media (max-width: 700px) {
+    .sentry .techniques ul { grid-template-columns: 1fr; }
   }
-  .ai-project-summary p:last-child { margin-bottom: 0; }
-  .ai-project-status { color: var(--global-text-color-light); font-size: .9rem; }
-  .ai-project-figure { margin: 1.5rem 0; }
-  .ai-training-benchmarks .table-responsive { margin: 1.25rem 0; }
-  .ai-training-benchmarks table { width: 100%; min-width: 32rem; font-size: .9rem; }
-  .ai-training-benchmarks > .table-responsive table { min-width: 0; }
-  .ai-training-benchmarks th,
-  .ai-training-benchmarks td {
-    padding: .65rem .6rem;
-    border-bottom: 1px solid var(--global-divider-color);
+  @media (max-width: 520px) {
+    .sentry th, .sentry td { font-size: .875rem; }
+    .sentry .prompt-order { grid-template-columns: 1fr; gap: .35rem; font-size: .85rem; }
+    .sentry .prompt-order div { margin-bottom: .5rem; }
   }
-  .ai-training-benchmarks details {
-    margin: 1.25rem 0;
-    padding: 1rem;
-    border: 1px solid var(--global-divider-color);
-    border-radius: .5rem;
-  }
-  .ai-training-benchmarks summary { cursor: pointer; font-weight: 600; }
 ---
 
-I'm currently taking [CSCI 5942: AI Engineering](https://csci5942.github.io/), a graduate-level course at CU Boulder taught by **Professor Christoffer Heckman and Professor Mark Zhao**.
+<div class="sentry" markdown="1">
 
-<div class="ai-project-summary" markdown="1">
+Our [CU Robotics](https://curobotics.net/) Sentry retreats for repairs below 60% health. Could a language model make a better call? Josh Haskins and I explored that question for our final project in [CSCI 5942, AI Engineering](https://csci5942.github.io/), a graduate course on building and evaluating language models.
 
-**Foundations across the LLM training pipeline.**
+<nav class="techniques" aria-labelledby="key-techniques">
+  <h2 id="key-techniques">Key techniques</h2>
+  <ul>
+    <li><a href="#prompt-caching">Prompt Caching</a>Llama reached an 80% cache hit rate.</li>
+    <li><a href="#prompt-iteration">Prompt Iteration</a>Qwen’s win rate rose from 5.5% to 59.5%.</li>
+    <li><a href="#llm-as-a-judge">LLM as a Judge</a>Mistral matched 45 of my 60 ratings.</li>
+  </ul>
+</nav>
 
-- **Architecture:** implemented core components of a decoder-only transformer and inspected its learning curves.
-- **Evaluation:** compared models across domains and investigated sensitivity to LLM-judge rubrics.
-- **Data:** processed and filtered training text with a Spark pipeline, then measured the effects on model quality.
-- **Systems:** benchmarked data, tensor, and pipeline parallelism on Delta to understand speed and memory tradeoffs.
+<div>
+  <a href="{{ '/assets/img/ai-engineering/arc-poster.png' | relative_url }}" class="d-block" aria-label="Open the full-resolution project poster">
+    {% include figure.liquid path="assets/img/ai-engineering/arc-poster.png" class="poster img-fluid rounded" width="3240" height="2160" sizes="(min-width: 930px) 900px, 95vw" alt="How Well Do LLMs Navigate a Projectile Launching Robot? Our poster covers the ARC simulator, model evaluation and match results summarized below." %}
+  </a>
+</div>
+<p class="caption">
+  <a href="{{ '/assets/img/ai-engineering/arc-poster.png' | relative_url }}">View full-size poster</a>
+  &nbsp;·&nbsp;
+  <a href="{{ '/assets/pdf/ai-engineering-poster.pdf' | relative_url }}" download>Download poster (PDF)</a>
+</p>
 
-**Tools and methods:** Python, PyTorch, Spark, Opik, Slurm, data/tensor/pipeline parallelism, cross-domain evaluation, and LLM judging.
+## Match results
+
+We tested each strategy in the same **200 simulated matches** of ARC’s 3v3 capture game. Our health-based decision tree and a more complex set of rules each won **85.5%**. Our best LLM, Qwen3.5-9B, won **59.5%**.
+
+We ran Qwen, GLM, and Llama at 16, 8, and 4 bits. Quantization cut memory use by up to 64%. Median response times ranged from 0.13 to 0.44 seconds on an RTX A6000.
+
+## How the Sentry navigated
+
+Every two simulated seconds, our Python harness sent the Sentry’s observations to the LLM and checked its choice against 12 legal destinations. Our 2D simulator paused for each reply, then handled pathfinding, aiming, and firing.
+
+<div class="row align-items-center">
+<div class="col-md-6">
+  {% include figure.liquid path="assets/img/ai-engineering/sentry-repair.png" class="img-fluid rounded" width="960" height="640" sizes="(min-width: 768px) 435px, 95vw" zoomable=true alt="The red Sentry is circled in mint. Its dashed route leaves the center, goes around a wall, and ends in the left repair zone." %}
+</div>
+<div class="col-md-6" markdown="1">
+
+With **180 of 400 health** left, the Sentry followed the decision tree’s rule and headed home.
+
+An LLM could request the same trip with `{"destination":"rearm_zone"}`.
+
+[Watch the simulation (9-second GIF)]({{ page.img | relative_url }})
 
 </div>
-
-## A1: Transformer architecture and training
-
-Within the course scaffold, I implemented causal multi-head attention, a feed-forward network, pre-normalized residual blocks, and the forward pass of a decoder-only transformer in PyTorch. I trained it on character-level Shakespeare text and compared four model sizes at a fixed training-token budget.
-
-<div class="ai-project-figure">
-{% include figure.liquid path="assets/img/ai-engineering/training-curves.png" alt="Training loss continues to fall while validation loss levels off and eventually rises during the base model's training run." class="img-fluid rounded" caption="A1 training (yellow) and validation (orange) loss, with steps in hundreds. The widening gap indicates overfitting." %}
 </div>
 
-Larger models gave diminishing improvements in validation loss; the training/validation gap also revealed overfitting.
+## Prompt Caching
 
-**What I learned:** training loss alone isn't enough. Architecture and learning curves help me judge whether more model capacity improves generalization.
+We learned about prompt caching in class and wanted to use it to save time across hundreds of thousands of navigation decisions.
 
-## A2: Model evaluation
+vLLM’s **prefix cache** lets it reuse the attention keys and values it computes for identical opening tokens. Our first prompt put the game clock before the arena map, so even a change from 282 to 280 seconds forced vLLM to process the same map again.
 
-I evaluated models across four corpora, then compared Shakespeare- and TinyStories-trained models using **50 generations each**. I used Opik to inspect traces and LLM judgments of grammar, coherence, and style.
+We moved the map, rules, and destination coordinates into a fixed system message that vLLM could cache. Only the live observations and distances changed with each request.
 
-<div class="ai-project-figure">
-{% include figure.liquid path="assets/img/ai-engineering/cross-domain-evaluation.png" alt="Evaluation heatmap showing loss for five model sizes across four corpora, with out-of-vocabulary character deletion rates listed for each corpus." class="img-fluid rounded" caption="A2 loss across four corpora: larger models do not consistently perform better." %}
-</div>
+<figure>
+  <div class="prompt-order">
+    <strong>Before</strong>
+    <div><span>State</span><span>Map</span><span>Rules</span><span>Destinations</span></div>
+    <strong>After</strong>
+    <div><span class="cached">Map</span><span class="cached">Rules</span><span class="cached">Destinations</span><span>State</span></div>
+  </div>
+  <figcaption class="caption">Prefix cache hit rates reached <strong>66% for Qwen, 78% for GLM, and 80% for Llama</strong>.</figcaption>
+</figure>
 
-Pointwise scores favored TinyStories for grammar and coherence; pairwise preferences followed the requested style. Changing the judge rubric also changed scores.
+## Prompt Iteration
 
-**What I learned:** lower loss on one dataset doesn't necessarily mean better generated text or stronger performance in other domains. LLM judges can assess grammar, coherence, and style, but their rankings depend on the rubric and prompt wording. I learned to compare multiple measures before trusting a model ranking.
+After respawning, the Sentry can’t capture until it returns for repairs. With our original prompt, the models spent about **50%** of each match in this weakened state, compared with **5%** for the scripted strategies.
 
-## A3: Processing training data at scale
+We suspected the wording in **v4** made repairs sound unavailable. The flag `rearm_enabled: false` meant the Sentry couldn’t refill ammunition, yet its only repair destination was called `rearm_zone`.
 
-I worked with a **Spark pipeline for Common Crawl text**, covering normalization, chunking, deduplication, and filtering. I added prose-quality features and compared filtered mixes with a baseline at **the same training-token budget**.
+In **v5a**, we renamed the flag to `ammo_refill_enabled`, labeled the repair zone explicitly, and put each rule on its own line. A new `counts_for_capture` flag told the model whether occupying the point would help its team.
 
-<div class="ai-project-figure">
-{% include figure.liquid path="assets/img/ai-engineering/data-curation-comparison.svg" alt="Bar chart comparing baseline and prose-filtered evaluation loss on Wikipedia, TinyStories, Shakespeare, and Python code. The filtered mix improves the first three and slightly worsens Python code." class="img-fluid rounded" caption="A3 results: baseline versus the best mix on Wikipedia. Lower loss is better; values are nats per character." %}
-</div>
+In **v5b**, we added a single instruction to repair first if weakened or below 30% health, then return to the fight.
 
-With prose-focused filters, Wikipedia evaluation loss fell **21.6%**, while Python-code loss increased slightly. More aggressive filtering also left too little training data for a fair comparison.
+| Prompt                  |      Qwen |    Llama |
+| ----------------------- | --------: | -------: |
+| v4 · Original rules     |      5.5% |     5.0% |
+| v5a · Clearer rules     |     55.0% |     6.0% |
+| v5b · Added repair hint | **59.5%** | **1.0%** |
 
-**What I learned:** data quantity alone isn't enough. Duplicates and irrelevant text can reduce a dataset's usefulness, while aggressive filtering can remove valuable data. Curation requires balancing quality, diversity, and volume against the target domain.
+<p class="caption">Win rates at 16-bit precision over 200 matches per model and prompt.</p>
 
-<div class="ai-training-benchmarks" markdown="1">
+**Qwen gained 99 wins from clearer rules alone.** Knowing where to repair and when the Sentry could capture appears to have helped Qwen decide when to retreat, even before we suggested a health threshold.
 
-## A4: Distributed training on Delta
+With the repair hint, Qwen won 9 more matches and Llama won 10 fewer. Both models sent weakened Sentries home, but Llama sometimes retreated even at full health. It appeared to follow the advice too broadly, giving up time on the capture point for repairs it didn’t need.
 
-Within the course scaffold, I implemented overlapped gradient synchronization, tensor-parallel layers, and a one-forward/one-backward (1F1B) pipeline schedule. I benchmarked throughput and memory through Slurm on Delta's NVIDIA A40 GPUs.
+## LLM as a Judge
 
-For an **838M-parameter model** at a fixed global batch, data parallelism gave the highest throughput, while tensor parallelism reduced reported peak memory:
+In open-loop testing, each model chose where to drive in **55,563 recorded game states**. Nine configurations meant roughly **half a million decisions**, far too many for the two of us to review by hand.
 
-<div class="table-responsive" markdown="1">
+We applied a technique from class by asking Mistral to rate a sample of decisions against a rubric. We hid which model made each choice.
 
-| Configuration                         | Training tokens/s | Peak memory (GiB) |
-| :------------------------------------ | ----------------: | ----------------: |
-| One GPU                               |            11,649 |             18.55 |
-| Data parallel: 4 GPUs                 |        **41,949** |             18.55 |
-| Data parallel: 2 x tensor parallel: 2 |            21,681 |             10.50 |
-| Tensor parallel: 4 GPUs               |            10,834 |          **6.34** |
+Our first rubric penalized trips to resupply when ammo refills were disabled. We revised it to recognize that the same trip could restore health.
 
-</div>
+<figure>
+  <div class="agreement">
+    Judge vs. Daniel <div aria-hidden="true"><span style="width: 75%"></span></div> <strong>75%</strong>
+    Josh vs. Daniel <div aria-hidden="true"><span style="width: 68.33%"></span></div> <strong>68%</strong>
+  </div>
+  <figcaption class="caption">How often Mistral and Josh matched my ratings on 60 independently reviewed decisions.</figcaption>
+</figure>
 
-**What I learned:** each strategy trades off speed, memory, and communication:
-
-- **Data parallelism:** copies the model across GPUs, each processing different data and synchronizing gradients. It can improve throughput, but duplicates model state.
-- **Tensor parallelism:** splits layer tensors and computation across GPUs, reducing per-GPU memory while adding frequent communication.
-- **Pipeline parallelism:** splits layers into stages that process micro-batches, distributing memory while introducing scheduling and idle-time tradeoffs.
-
-The choice depends on the model and hardware. Here, data parallelism gave the best throughput because the model already fit on one A40.
-
-<details markdown="1">
-<summary>Additional distributed-training benchmarks</summary>
-
-### Overlapping communication with computation
-
-For a **406M-parameter model**, overlapped data parallelism reached **89,543 training tokens/second on four GPUs**, a **3.68x speedup** over its one-GPU baseline and **92.0% scaling efficiency**. The naive four-GPU version reached 86,384 tokens/second and 87.6% efficiency.
-
-I compared the measured gap from ideal scaling with an estimate based on gradient size and all-reduce bandwidth. The estimated communication time was approximately **0.155 seconds**, versus **0.188 seconds** of measured overhead for naive data parallelism. Overlap shortened the four-GPU step from **1.517 to 1.464 seconds**. This helped me connect a performance measurement to the communication work behind it.
-
-### Scheduling a pipeline to fit in memory
-
-With four pipeline stages and **32 micro-batches**, the all-forward/all-backward schedule ran out of memory at a reported peak above 44.42 GiB. **1F1B completed at 6.71 GiB**. At 16 micro-batches, 1F1B used 8.35 GiB versus 21.12 GiB for all-forward/all-backward, with similar measured idle fractions.
-
-**My decision:** use 1F1B to manage the lifetime of saved activations. Increasing the number of micro-batches reduced measured idle time, but the schedule determined whether that configuration fit in memory.
-
-### Benchmarking a model larger than one GPU's training capacity
-
-I tested the course's **4.04B-parameter configuration on eight A40 GPUs across two Delta nodes**. Pure data parallelism failed to fit, so I compared tensor and pipeline sharding configurations.
-
-<div class="table-responsive" markdown="1">
-
-| Configuration (DP / TP / PP) | Training tokens/s | Step time (s) | Peak memory (GiB) |
-| :--------------------------- | ----------------: | ------------: | ----------------: |
-| 8 / 1 / 1                    |     Out of memory |             - |            >44.42 |
-| 4 / 2 / 1                    |            10,236 |         12.81 |             38.15 |
-| 1 / 2 / 4, 1F1B              |            10,964 |         11.95 |         **15.54** |
-| 1 / 1 / 8, 1F1B              |        **14,322** |      **9.15** |             20.56 |
+With the repair hint, Mistral rated every sampled decision by a weakened Sentry as reasonable. Scoring healthy and weakened states separately helped us see when the same advice backfired.
 
 </div>
-
-DP, TP, and PP denote the data-, tensor-, and pipeline-parallel degrees. This table shows selected configurations from my eight-GPU sweep; every row uses eight GPUs.
-
-**My decision:** eight-stage pipeline parallelism with 1F1B was the fastest configuration I tested. It avoided the gradient and tensor-parallel all-reduces of the other mappings while keeping memory within the GPU limit. The result shows why a configuration should be selected for the particular model and hardware. These are short training benchmarks; the 4.04B model was not trained to convergence.
-
-</details>
-
-</div>
-
-## Future work
-
-### Efficient model adaptation
-
-**Planned coursework:** In [A5](https://github.com/csci5942/assignments/blob/main/assignment-5/README.md), I'll compare full fine-tuning with LoRA on pretrained GPT-2, measuring task quality, memory, training time, and retention of general capabilities. I'll test adapter rank and placement and implement adapter merging for inference.
-
----
-
-<p class="ai-project-status">Fall 2026 at CU Boulder. Completed A1-A4 coursework using course-provided scaffolding. Benchmarks reflect the tested configurations and Delta hardware; model adaptation is planned.</p>

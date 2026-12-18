@@ -29,6 +29,9 @@
   {% endif %}
 >
   <picture>
+    {% if include.reduced_motion_path %}
+      <source media="(prefers-reduced-motion: reduce)" srcset="{{ include.reduced_motion_path | relative_url }}">
+    {% endif %}
     <!-- Auto scaling with imagemagick -->
     <!--
       See https://www.debugbear.com/blog/responsive-images#w-descriptors-and-the-sizes-attribute and
